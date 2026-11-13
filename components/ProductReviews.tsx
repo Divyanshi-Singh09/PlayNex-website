@@ -216,11 +216,11 @@ export default function ProductReviews({
                     </button>
                   ))}
                   <span className="reviews-rating-text-label">
-                    {rating === 5 && '5/5 — Excellent'}
-                    {rating === 4 && '4/5 — Very Good'}
-                    {rating === 3 && '3/5 — Good'}
-                    {rating === 2 && '2/5 — Fair'}
-                    {rating === 1 && '1/5 — Poor'}
+                    {rating === 5 && '5/5 · Excellent'}
+                    {rating === 4 && '4/5 · Very Good'}
+                    {rating === 3 && '3/5 · Good'}
+                    {rating === 2 && '2/5 · Fair'}
+                    {rating === 1 && '1/5 · Poor'}
                   </span>
                 </div>
               </div>

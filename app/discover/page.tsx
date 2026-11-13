@@ -10,7 +10,7 @@ import TrustStrip from '@/components/TrustStrip';
 
 export const metadata: Metadata = {
   alternates: {canonical: '/discover'},
-  title: 'PlayNex Discover — Curated & Dropshipped Finds',
+  title: 'PlayNex Discover | Curated and Dropshipped Finds',
   description: 'An independent edit of dropshipped interactive items, curious gadgets, and objects from verified third-party makers.'
 };
 
@@ -27,10 +27,10 @@ export default async function Discover() {
             <h1>
               For curious finds<br />
               that make life<br />
-              <em>more interesting.</em>
+              <em>more interesting</em>
             </h1>
             <p>
-              Explore an evolving edit of companion-style discoveries, creative gadgets, and playful finds from independent makers — dropshipped directly to your doorstep.
+              Explore an evolving edit of companion-style discoveries, creative gadgets, and playful finds from independent makers, dropshipped directly to your doorstep.
             </p>
             <div className="hero-buttons">
               <a className="button button-white" href="#discover-collection">
@@ -66,7 +66,7 @@ export default async function Discover() {
             <Eyebrow>01 / OUR CURATION</Eyebrow>
             <h2>
               Wonder takes<br />
-              <em>many forms.</em>
+              <em>many forms</em>
             </h2>
           </div>
           <p className="section-explainer">
@@ -96,7 +96,7 @@ export default async function Discover() {
               <Eyebrow>02 / DROPSHIPPED ITEMS</Eyebrow>
               <h2>
                 Meet the<br />
-                <em>Discover edit.</em>
+                <em>Discover edit</em>
               </h2>
             </div>
             <p className="section-explainer">
@@ -109,7 +109,7 @@ export default async function Discover() {
           ) : (
             <div className="shop-coming discover-empty">
               <span className="micro-label">DROPSHIPPED COLLECTION</span>
-              <h3>No dropshipped items added yet.</h3>
+              <h3>No dropshipped items added yet</h3>
               <p>
                 Add dropshipped products in your Shopify Admin:
                 <br />
@@ -137,7 +137,7 @@ export default async function Discover() {
             <Eyebrow>03 / DROPSHIP TRANSPARENCY</Eyebrow>
             <h2>
               A little more<br />
-              <em>thought behind every find.</em>
+              <em>thought behind every find</em>
             </h2>
           </div>
           <p className="section-explainer">
@@ -170,7 +170,7 @@ export default async function Discover() {
             <Eyebrow>04 / GOOD TO KNOW</Eyebrow>
             <h2>
               Questions?<br />
-              <em>Glad you asked.</em>
+              <em>Glad you asked</em>
             </h2>
           </div>
         </div>
@@ -180,7 +180,7 @@ export default async function Discover() {
       <TrustStrip />
 
       <BottomCTA
-        title="Keep your curiosity close."
+        title="Keep your curiosity close"
         subtitle="Have a brand or dropshipped product you'd love to see in Discover? Let's talk."
       />
     </main>

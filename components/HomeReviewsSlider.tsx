@@ -58,8 +58,8 @@ export default function HomeReviewsSlider({initialReviews}: HomeReviewsSliderPro
               VERIFIED CUSTOMER STORIES
             </p>
             <h2>
-              Loved by families & creators.<br />
-              <em>Real moments, genuine words.</em>
+              Loved by families and creators<br />
+              <em>Real moments, genuine words</em>
             </h2>
           </div>
 

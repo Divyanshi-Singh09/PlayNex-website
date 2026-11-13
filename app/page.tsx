@@ -60,8 +60,8 @@ export default async function Home() {
               <Eyebrow light>THE NEXT CHAPTER OF INTERACTIVE CONNECTION</Eyebrow>
               <h1>
                 Not just<br />
-                something to hold.<br />
-                <span>Something to<br />connect with.</span>
+                something to hold<br />
+                <span>Something to<br />connect with</span>
               </h1>
               <p>
                 Meet PlayNex. A new vision for interactive items that invite conversation, spark curiosity, and make room for moments that matter. For every age. For everyday life.
@@ -82,7 +82,7 @@ export default async function Home() {
             </div>
           </div>
           <div className="hero-rail wrap">
-            <span>01 — MORE HUMAN MOMENTS</span>
+            <span>01 / MORE HUMAN MOMENTS</span>
             <div className="rail-line" />
             <span>CONNECT&nbsp; • &nbsp;INTERACT&nbsp; • &nbsp;THRIVE</span>
             <a href="#philosophy" aria-label="Scroll to philosophy" className="scroll-indicator">
@@ -93,8 +93,8 @@ export default async function Home() {
       </section>
 
       <div className="welcome-divider wrap">
-        <p>THIS ISN’T ABOUT <s>MORE TECHNOLOGY.</s></p>
-        <strong>It’s about more connection.</strong>
+        <p>THIS ISN’T ABOUT <s>MORE TECHNOLOGY</s></p>
+        <strong>It’s about more connection</strong>
         <span>↘</span>
       </div>
 
@@ -104,7 +104,7 @@ export default async function Home() {
         <div className="section-split" data-reveal>
           <div>
             <Eyebrow>01 / WHAT WE BELIEVE</Eyebrow>
-            <h2>Technology should<br />feel a little more <em>human.</em></h2>
+            <h2>Technology should<br />feel a little more <em>human</em></h2>
           </div>
           <p className="section-explainer">
             The best moments rarely ask for a screen. They begin with a conversation, a shared idea, or the simple feeling that someone is listening. We want technology to make more of those moments possible.
@@ -118,7 +118,7 @@ export default async function Home() {
               <span>Tell me about it ✳</span>
             </div>
             <div className="belief-info">
-              <h3>It starts with<br />a conversation.</h3>
+              <h3>It starts with<br />a conversation</h3>
               <p>A little exchange can open a world of possibilities.</p>
             </div>
             <span className="corner-arrow">↗</span>
@@ -132,7 +132,7 @@ export default async function Home() {
               <span className="ring r3" />
             </div>
             <div className="belief-info">
-              <h3>Curiosity has<br />no age limit.</h3>
+              <h3>Curiosity has<br />no age limit</h3>
               <p>Room for questions, stories and possibilities.</p>
             </div>
             <span className="corner-arrow">↗</span>
@@ -145,7 +145,7 @@ export default async function Home() {
               <i>✦</i>
             </div>
             <div className="belief-info">
-              <h3>Small moments.<br />Real meaning.</h3>
+              <h3>Small moments<br />Real meaning</h3>
               <p>Thoughtful experiences for everyday connection.</p>
             </div>
             <span className="corner-arrow">↗</span>
@@ -163,9 +163,9 @@ export default async function Home() {
           </div>
           <div className="spotlight-copy" data-reveal>
             <Eyebrow>02 / MORE THAN A PRODUCT</Eyebrow>
-            <h2>Familiar in form.<br /><em>New in feeling.</em></h2>
+            <h2>Familiar in form<br /><em>New in feeling</em></h2>
             <p>
-              Comforting to approach. Thoughtful in the way it responds. Designed to fit naturally into life — not interrupt it.
+              Comforting to approach, thoughtful in the way it responds, and designed to fit naturally into life rather than interrupt it.
             </p>
             <div className="spotlight-points">
               <div>
@@ -196,7 +196,7 @@ export default async function Home() {
           <div className="section-split" data-reveal>
             <div>
               <Eyebrow light>03 / EXPERIENCE THE IDEA</Eyebrow>
-              <h2>A conversation<br />can begin <em>anywhere.</em></h2>
+              <h2>A conversation<br />can begin <em>anywhere</em></h2>
             </div>
             <p className="section-explainer">
               Not a technical demo. A feeling. Explore examples of the kinds of everyday exchanges that inspire us.
@@ -215,7 +215,7 @@ export default async function Home() {
         <div className="section-split" data-reveal>
           <div>
             <Eyebrow>04 / TWO WORLDS OF DISCOVERY</Eyebrow>
-            <h2>Crafted by PlayNex.<br /><em>Curated for curiosity.</em></h2>
+            <h2>Crafted by PlayNex<br /><em>Curated for curiosity</em></h2>
           </div>
           <div>
             <p className="section-explainer">
@@ -263,9 +263,9 @@ export default async function Home() {
         <div className="research-feature-inner wrap">
           <div className="research-copy">
             <Eyebrow light>05 / THE THINKING BEHIND IT</Eyebrow>
-            <h2>Warm in nature.<br /><em>Rigorous in thinking.</em></h2>
+            <h2>Warm in nature<br /><em>Rigorous in thinking</em></h2>
             <p>
-              Meaningful companionship asks for both imagination and care. Our approach starts with people, builds through research, and stays thoughtful about what technology should — and shouldn’t — do.
+              Meaningful companionship asks for both imagination and care. Our approach starts with people, builds through research, and stays thoughtful about what technology should and should not do.
             </p>
             <Link href="/technology" className="button button-white">
               Explore the technology <Arrow size={18} />
@@ -288,7 +288,7 @@ export default async function Home() {
       <section className="all-ages-section section wrap" data-reveal>
         <div className="age-header">
           <Eyebrow>06 / FOR EVERY GENERATION</Eyebrow>
-          <h2>Because being human<br /><em>is for all of us.</em></h2>
+          <h2>Because being human<br /><em>is for all of us</em></h2>
           <p>
             For someone bursting with questions. For someone taking a moment to pause. For anyone who simply wants a little more connection.
           </p>
@@ -313,7 +313,7 @@ export default async function Home() {
       </section>
 
       <HomeVision />
-      <BottomCTA title="Something wonderful starts with a hello." />
+      <BottomCTA title="Something wonderful starts with a hello" />
     </main>
   );
 }

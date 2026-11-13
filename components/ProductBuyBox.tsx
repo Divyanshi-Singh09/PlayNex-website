@@ -117,7 +117,7 @@ export default function ProductBuyBox({product, category = 'original'}: ProductB
       <div className="folotoy-stock-badge">
         <span className="stock-pulse-dot" />
         <span>
-          <strong>In Stock</strong> — Dispatched within 24 hours from verified hubs
+          <strong>In Stock</strong> · Dispatched within 24 hours from verified hubs
         </span>
       </div>
 
@@ -306,7 +306,7 @@ export default function ProductBuyBox({product, category = 'original'}: ProductB
           </summary>
           <div className="accordion-content">
             <p>
-              Estimated delivery is <strong>3–5 business days</strong> across India. Eligible items can be returned
+              Estimated delivery is <strong>3 to 5 business days</strong> across India. Eligible items can be returned
               within <strong>30 days</strong> after delivery in original condition. Questions or need assistance? Reach
               out to our team at{' '}
               <a href="mailto:support@playnexinteractive.com">support@playnexinteractive.com</a> or visit our{' '}

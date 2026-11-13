@@ -1,4 +1,4 @@
-# PlayNex Interactive Technologies — V4 Next.js storefront
+# PlayNex Interactive Technologies: V4 Next.js storefront
 
 A responsive, animated, multi-page PlayNex website based on the existing V3 design and supplied official logo/brand palette. **V4** makes the **People / Perspectives** section completely Shopify-managed, supports **still images and videos**, improves on-page SEO and Shopify fetch caching, and adds optional route-scoped GSAP animation.
 

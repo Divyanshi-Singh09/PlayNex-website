@@ -12,7 +12,7 @@ export default function ProductStorySection({productTitle = 'PlayNex Companion',
       {/* Editorial Header */}
       <div className="story-section-header">
         <span className="micro-label">THE EXPERIENCE</span>
-        <h2>A companion that truly listens, speaks & inspires.</h2>
+        <h2>A companion that truly listens, speaks & inspires</h2>
         <p className="story-section-subtitle">
           Designed to bring magical, screen-free engagement into children’s daily play. Combining warm huggable plush
           with next-generation conversational intelligence.
@@ -56,7 +56,7 @@ export default function ProductStorySection({productTitle = 'PlayNex Companion',
             <span className="story-card-pill">🧼 100% WASHABLE</span>
             <h3>Removable Smart AI Core</h3>
             <p>
-              Kids take their teddy everywhere—from breakfast tables to muddy backyard adventures. A concealed zipper
+              Kids take their teddy everywhere, from breakfast tables to muddy backyard adventures. A concealed zipper
               compartment lets parents pop the AI capsule out in 5 seconds to hand-wash or spot-clean the plush exterior.
             </p>
             <div className="story-core-chips">
@@ -74,7 +74,7 @@ export default function ProductStorySection({productTitle = 'PlayNex Companion',
             <h3>Speaks 10+ Languages</h3>
             <p>
               Whether practicing English, Hindi, French, Spanish, or Japanese, your companion chats fluently in multiple
-              languages—helping children develop vocabulary and phonics naturally.
+              languages, helping children develop vocabulary and phonics naturally.
             </p>
             <div className="story-languages-badge">
               <span>English</span>

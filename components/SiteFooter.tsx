@@ -18,8 +18,8 @@ export default function SiteFooter() {
         <div>
           <span className="eyebrow light">STAY HUMAN. STAY CURIOUS.</span>
           <h2>
-            More than products.<br />
-            <em>Moments that matter.</em>
+            More than products<br />
+            <em>Moments that matter</em>
           </h2>
         </div>
         <Link href="/contact" className="button button-white">

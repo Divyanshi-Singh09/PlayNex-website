@@ -50,7 +50,7 @@ export default function ProductFAQ() {
     <section id="faq" className="folotoy-faq-section wrap">
       <div className="section-head text-center">
         <span className="micro-label">FREQUENTLY ASKED QUESTIONS</span>
-        <h2>Everything you need to know.</h2>
+        <h2>Everything you need to know</h2>
         <p className="faq-section-subtitle">
           Have a question before ordering? Here are clear answers to our most common questions from parents and buyers.
         </p>

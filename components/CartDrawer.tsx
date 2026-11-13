@@ -453,7 +453,7 @@ export default function CartDrawer() {
               ) : (
                 <div className="bag-empty">
                   <span>✳</span>
-                  <h3>There’s room for something wonderful.</h3>
+                  <h3>There’s room for something wonderful</h3>
                   <p>Your bag is empty. Explore what PlayNex has to offer.</p>
                   <Link href="/shop" onClick={() => setOpen(false)} className="button button-blue">
                     Explore the shop ↗

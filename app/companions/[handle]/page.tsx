@@ -1,6 +1,6 @@
-import {redirect} from 'next/navigation';
+import { redirect } from 'next/navigation';
 
-export default async function CompanionHandlePage({params}:{params:Promise<{handle:string}>}){
-  const {handle} = await params;
+export default async function CompanionHandlePage({ params }: { params: Promise<{ handle: string }> }) {
+  const { handle } = await params;
   redirect(`/products/${encodeURIComponent(handle)}`);
 }

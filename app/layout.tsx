@@ -14,14 +14,14 @@ const published = process.env.NEXT_PUBLIC_SITE_READY === 'true';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {default: 'PlayNex — A little more connection', template: '%s | PlayNex'},
+  title: {default: 'PlayNex: A Little More Connection', template: '%s | PlayNex'},
   description:
     'PlayNex Interactive Technologies creates thoughtful interactive companions for all ages. Discover connection, curiosity and conversation.',
   applicationName: 'PlayNex Interactive Technologies',
   openGraph: {
     type: 'website',
     siteName: 'PlayNex Interactive Technologies',
-    title: 'PlayNex — A little more connection',
+    title: 'PlayNex: A Little More Connection',
     description: 'Human-centered, thoughtfully designed companion experiences.',
     url: '/',
     images: [{url: '/images/playnex-original-logo.png', width: 1200, height: 1200, alt: 'PlayNex Interactive Technologies'}]

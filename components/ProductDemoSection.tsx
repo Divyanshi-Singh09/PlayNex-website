@@ -51,7 +51,7 @@ const DEMO_SCENARIOS: DemoScenario[] = [
     title: 'Comfort After a Hard Day',
     userPrompt: 'I made a mistake in class today and felt really sad.',
     companionReply:
-      'It is completely okay to make mistakes—that is actually how our brains learn and become stronger! Take a deep, gentle breath with me. I am so proud of you for trying your best, and tomorrow is a brand new adventure.',
+      'It is completely okay to make mistakes, that is actually how our brains learn and become stronger! Take a deep, gentle breath with me. I am so proud of you for trying your best, and tomorrow is a brand new adventure.',
     voiceNote: 'Empathetic, soothing guidance without judgment or pressure.'
   },
   {
@@ -138,7 +138,7 @@ export default function ProductDemoSection({
       <div className="product-demo-header">
         <span className="micro-label">LIVE INTERACTIVE DEMO</span>
         <h2 id="product-demo-heading">
-          Hear it in action: <em>conversations that feel real.</em>
+          Hear it in action: <em>conversations that feel real</em>
         </h2>
         <p className="product-demo-sub">
           Experience how {productTitle} listens, understands context, and replies with warmth. Tap any

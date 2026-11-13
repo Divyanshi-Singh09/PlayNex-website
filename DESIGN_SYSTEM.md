@@ -1,4 +1,4 @@
-# PlayNex — Human-centered motion system
+# PlayNex: Human-centered motion system
 
 ## Guiding principles
 

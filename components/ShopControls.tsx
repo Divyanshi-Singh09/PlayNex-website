@@ -42,7 +42,7 @@ export function AddToCart({product, category = 'original'}: {product: StoreProdu
             {product.variants.map((v) => (
               <option value={v.id} key={v.id} disabled={!v.availableForSale}>
                 {v.title}
-                {!v.availableForSale ? ' — Sold out' : ''}
+                {!v.availableForSale ? ' · Sold out' : ''}
               </option>
             ))}
           </select>

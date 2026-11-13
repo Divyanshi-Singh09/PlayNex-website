@@ -9,7 +9,7 @@ import TrustStrip from '@/components/TrustStrip';
 
 export const metadata: Metadata = {
   alternates: {canonical: '/shop'},
-  title: 'Shop PlayNex Items — Official Store',
+  title: 'Shop PlayNex Items | Official Store',
   description: 'Explore official PlayNex items and experiences designed for connection, imagination, and moments that matter.'
 };
 
@@ -23,8 +23,8 @@ export default async function Shop() {
           <div data-reveal>
             <Eyebrow>THE PLAYNEX SHOP / OFFICIAL STORE</Eyebrow>
             <h1>
-              PlayNex items.<br />
-              <em>Experiences to feel.</em>
+              PlayNex items<br />
+              <em>Experiences to feel</em>
             </h1>
             <p>
               Discover creations crafted to spark curiosity, bring people together, and make room for moments that matter. Built with human connection at heart.
@@ -55,7 +55,7 @@ export default async function Shop() {
             <Eyebrow>01 / OFFICIAL PLAYNEX CATALOG</Eyebrow>
             <h2>
               Crafted for<br />
-              <em>connection.</em>
+              <em>connection</em>
             </h2>
           </div>
           <p className="section-explainer">
@@ -68,7 +68,7 @@ export default async function Shop() {
             <span>01 / PLAYNEX ORIGINALS</span>
             <h3>
               Official PlayNex<br />
-              Creations.
+              Creations
             </h3>
             <div className="collection-symbol">✳</div>
             <strong>Browse below ↓</strong>
@@ -77,7 +77,7 @@ export default async function Shop() {
             <span>02 / PLAYNEX DISCOVER</span>
             <h3>
               Curated dropshipped<br />
-              innovations.
+              innovations
             </h3>
             <div className="collection-symbol">✺</div>
             <strong>Explore Discover ↗</strong>
@@ -102,7 +102,7 @@ export default async function Shop() {
           <div className="shop-coming">
             <div className="shop-coming-art">✳</div>
             <span className="micro-label">SHOPIFY STORE CONNECTED</span>
-            <h3>Your PlayNex items will appear here.</h3>
+            <h3>Your PlayNex items will appear here</h3>
             <p>
               Add products in your Shopify Admin and assign them to the <strong>Playnex Product</strong> collection (handle: <code>playnex-product</code>) to display them here live for customers.
             </p>
@@ -123,7 +123,7 @@ export default async function Shop() {
 
       <BottomCTA
         eyebrow="CONNECT · INTERACT · THRIVE"
-        title="Experience something genuinely thoughtful."
+        title="Experience something genuinely thoughtful"
         subtitle="Have questions about PlayNex items or specifications? We are here to help."
       />
     </main>

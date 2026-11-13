@@ -1,4 +1,4 @@
-# PlayNex — go-live checklist
+# PlayNex: go-live checklist
 
 ## P0: Required before accepting an order
 

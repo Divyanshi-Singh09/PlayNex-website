@@ -26,7 +26,7 @@ export async function generateMetadata({params}:{params:Promise<{handle:string}>
   const {handle} = await params;
   const product = await getStoreProduct(handle);
   return {
-    title: product ? `${product.title} — PlayNex` : 'Product',
+    title: product ? `${product.title} | PlayNex` : 'Product',
     description: product?.description || 'Explore PlayNex items and curated discoveries.',
     alternates: {canonical: `/products/${encodeURIComponent(handle)}`},
     openGraph: product?.image ? {images: [{url: product.image, alt: product.alt}]} : undefined,
@@ -191,7 +191,7 @@ export default async function ProductPage({params}:{params:Promise<{handle:strin
           <div className="section-split">
             <div>
               <Eyebrow>MORE TO EXPLORE</Eyebrow>
-              <h2>You may also like.</h2>
+              <h2>You may also like</h2>
             </div>
             <Link href="/shop" className="text-link">
               View all companions ↗

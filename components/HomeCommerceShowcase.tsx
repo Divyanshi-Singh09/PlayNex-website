@@ -8,8 +8,8 @@ export default function HomeCommerceShowcase() {
         <div>
           <Eyebrow>EXPLORE / SHOP & DISCOVER</Eyebrow>
           <h2>
-            Two worlds.<br />
-            <em>One purpose.</em>
+            Two worlds<br />
+            <em>One purpose</em>
           </h2>
         </div>
         <p className="section-explainer">
@@ -23,8 +23,8 @@ export default function HomeCommerceShowcase() {
           <div className="home-commerce-tile-art">✳</div>
           <div>
             <h3>
-              PlayNex Items.<br />
-              Made to feel.
+              PlayNex Items<br />
+              Made to feel
             </h3>
             <p>Official brand creations crafted for conversation and connection.</p>
             <strong>Explore PlayNex shop ↗</strong>
@@ -36,8 +36,8 @@ export default function HomeCommerceShowcase() {
           <div className="home-commerce-tile-art">✺</div>
           <div>
             <h3>
-              Dropshipped Finds.<br />
-              Curated wonder.
+              Dropshipped Finds<br />
+              Curated wonder
             </h3>
             <p>Playful gadgets and interactive objects from verified external partners.</p>
             <strong>Explore Discover ↗</strong>

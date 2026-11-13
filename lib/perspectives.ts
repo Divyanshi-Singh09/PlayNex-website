@@ -87,7 +87,7 @@ export function mapPerspectivesResponse(data:{metaobject:MetaObject|null}|null):
     if(!bool(v,'consent_approved')||!bool(v,'show_on_site'))continue;
     const name=string(v,'name',90),quote=string(v,'quote',750);
     if(!name||!quote)continue;
-    const image=photoFromRef(v.get('image')?.reference,`${name} — PlayNex perspective`);
+    const image=photoFromRef(v.get('image')?.reference,`${name} · PlayNex perspective`);
     const video=clipFromRef(v.get('video')?.reference,
       photoFromRef(v.get('poster')?.reference,`${name} video poster`)||image);
     const preference=string(v,'media_preference',10)==='video'?'video':'image';

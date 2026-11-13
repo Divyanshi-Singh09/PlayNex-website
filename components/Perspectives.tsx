@@ -33,7 +33,7 @@ export default function Perspectives({section}:Props){
  if(stories.length===0 && process.env.NEXT_PUBLIC_HIDE_EMPTY_VOICES==='true')return null;
  return <section className="home-voices-section" id="voices" aria-labelledby="voices-title">
  <div className="wrap voices-head" data-home-reveal data-gsap="rise"><div><p className="eyebrow light"><span className="eyebrow-indicator"/>{section.eyebrow}</p><h2 id="voices-title">{section.headline}<br/><em>{section.emphasis}</em></h2></div><div className="voices-head-aside"><p>{section.intro}</p><span>✳ {section.footer}</span></div></div>
- {!stories.length?<div className="wrap perspectives-empty" data-home-reveal><span className="perspectives-empty-mark">✳</span><div><h3>We believe every perspective matters.</h3><p>Approved stories and first-hand experiences will appear here as our community grows.</p></div></div>:<>
+ {!stories.length?<div className="wrap perspectives-empty" data-home-reveal><span className="perspectives-empty-mark">✳</span><div><h3>We believe every perspective matters</h3><p>Approved stories and first-hand experiences will appear here as our community grows.</p></div></div>:<>
  <div className="wrap voice-gallery" data-home-reveal>
   <div className="voice-feature-shell" data-gsap="rise"><StoryMedia key={story.id} story={story} priority={active===0} onPlay={()=>setDialogOpen(true)}/>
    <div className="voice-quote-side" key={`${story.id}-quote`}><div className="voice-side-top"><span className="voice-kicker">FEATURED PERSPECTIVE {String(active+1).padStart(2,'0')}</span><span className="voice-asterisk">✳</span></div>
