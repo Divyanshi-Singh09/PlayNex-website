@@ -7,7 +7,6 @@ import CompanionVisual from '@/components/CompanionVisual';
 import DemoPlayground from '@/components/DemoPlayground';
 import {Arrow, ArrowUp, Spark, Heart, Wave, Shield} from '@/components/Icons';
 import {Eyebrow, LinkButton, Marquee, BottomCTA} from '@/components/Shared';
-import HomeCommerceShowcase from '@/components/HomeCommerceShowcase';
 import HomeReviewsSlider from '@/components/HomeReviewsSlider';
 import type {ProductReview} from '@/app/api/reviews/route';
 import {HomeFeeling} from '@/components/HomeImmersive';
@@ -68,8 +67,8 @@ export default async function Home() {
               </p>
               <div className="hero-buttons">
                 <LinkButton href="/shop">Explore the shop</LinkButton>
-                <Link href="/discover" className="text-button light-text">
-                  <span className="play-circle">✺</span> Dropshipped finds (Discover)
+                <Link href="/experience" className="text-button light-text">
+                  <span className="play-circle">✳</span> Experience PlayNex
                 </Link>
               </div>
               <div className="hero-micro">
@@ -208,18 +207,17 @@ export default async function Home() {
 
       <Marquee />
       <Perspectives section={perspectives} />
-      <HomeCommerceShowcase />
       <HomeReviewsSlider initialReviews={reviews} />
 
       <section className="concept-section section wrap">
         <div className="section-split" data-reveal>
           <div>
-            <Eyebrow>04 / TWO WORLDS OF DISCOVERY</Eyebrow>
-            <h2>Crafted by PlayNex<br /><em>Curated for curiosity</em></h2>
+            <Eyebrow>04 / WHAT WE CREATE</Eyebrow>
+            <h2>Crafted by PlayNex<br /><em>Designed for curiosity</em></h2>
           </div>
           <div>
             <p className="section-explainer">
-              Explore our store for official PlayNex items designed for human connection, or browse Discover for creative dropshipped innovations from makers worldwide.
+              Explore our store for official PlayNex items designed for human connection, conversation, and emotional warmth.
             </p>
             <Link href="/shop" className="text-button">
               Explore PlayNex shop <Arrow size={18} />
@@ -236,13 +234,13 @@ export default async function Home() {
               <p>Official creations and tactile experiences designed for human connection.</p>
             </div>
           </Link>
-          <Link href="/discover" className="concept-card concept-mint" data-reveal>
-            <div className="concept-number">02 / PLAYNEX DISCOVER<ArrowUp size={17} /></div>
+          <Link href="/technology" className="concept-card concept-mint" data-reveal>
+            <div className="concept-number">02 / TECHNOLOGY<ArrowUp size={17} /></div>
             <div className="concept-art"><CompanionVisual variant="mint" small cards={false} /></div>
             <div className="concept-title">
-              <span>DROPSHIPPED FINDS</span>
-              <h3>Discover Edit</h3>
-              <p>Curated companion-style finds and playful technology from external makers.</p>
+              <span>INNOVATION</span>
+              <h3>Thoughtful Tech</h3>
+              <p>Screen-free voice intelligence and child-safe conversational architecture.</p>
             </div>
           </Link>
           <Link href="/experience" className="concept-card concept-peach" data-reveal>

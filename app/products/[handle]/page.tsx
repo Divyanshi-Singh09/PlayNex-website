@@ -3,10 +3,8 @@ import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {
   getStoreProduct,
-  getDiscoverProducts,
   getPlayNexProducts,
   getStoreProducts,
-  isDiscoverProduct,
   formatPrice,
   FOLOTOY_TEDDY_PRODUCT
 } from '@/lib/shopify';
@@ -39,11 +37,7 @@ export default async function ProductPage({params}:{params:Promise<{handle:strin
   const product = await getStoreProduct(handle);
   if (!product) notFound();
 
-  const isDiscover = isDiscoverProduct(product);
-  const relatedSource = isDiscover 
-    ? await getDiscoverProducts(8) 
-    : await getPlayNexProducts(8);
-
+  const relatedSource = await getPlayNexProducts(8);
   const related = (relatedSource.length > 0 ? relatedSource : await getStoreProducts())
     .filter(p => p.id !== product.id)
     .slice(0, 3);
@@ -54,7 +48,7 @@ export default async function ProductPage({params}:{params:Promise<{handle:strin
     name: product.title,
     description: product.description,
     image: product.images.map(x => x.url),
-    brand: {'@type': 'Brand', name: product.vendor || (isDiscover ? 'Independent Maker' : 'PlayNex')},
+    brand: {'@type': 'Brand', name: product.vendor || 'PlayNex'},
     sku: product.handle,
     offers: product.price ? {
       '@type': 'Offer',
@@ -97,9 +91,7 @@ export default async function ProductPage({params}:{params:Promise<{handle:strin
         <span> / </span>
         <Link href="/shop">Catalog</Link>
         <span> / </span>
-        <Link href={isDiscover ? '/discover' : '/shop'}>
-          {isDiscover ? 'Discover (Partner Items)' : 'AI Companions'}
-        </Link>
+        <Link href="/shop">AI Companions</Link>
         <span> / </span>
         <span className="current-crumb">{product.title}</span>
       </div>
@@ -114,16 +106,14 @@ export default async function ProductPage({params}:{params:Promise<{handle:strin
           <ProductGallery
             images={galleryImages}
             title={product.title}
-            badge={isDiscover ? 'DROPSHIPPED / PARTNER ITEM' : 'PLAYNEX ORIGINAL ITEM'}
+            badge="PLAYNEX ORIGINAL ITEM"
           />
         </div>
 
         {/* Right Column: Sticky Product Purchase & Information */}
         <div className="shop-detail-copy">
           <Eyebrow>
-            {isDiscover
-              ? 'PLAYNEX DISCOVER / PARTNER'
-              : isFolotoyTeddy
+            {isFolotoyTeddy
               ? 'PLAYNEX × FOLOTOY / AI TOYS'
               : 'PLAYNEX / ORIGINALS'}
           </Eyebrow>
@@ -140,7 +130,7 @@ export default async function ProductPage({params}:{params:Promise<{handle:strin
           </div>
 
           <p className="product-vendor">
-            {product.vendor || (isDiscover ? 'Partner Brand' : 'PlayNex')}
+            {product.vendor || 'PlayNex'}
             {product.productType ? ` · ${product.productType}` : ''}
           </p>
 
@@ -169,12 +159,12 @@ export default async function ProductPage({params}:{params:Promise<{handle:strin
           </p>
 
           {/* Interactive Buy Box: Quantity, Add to Bag, Buy Now, Accordions */}
-          <ProductBuyBox product={product} category={isDiscover ? 'discover' : 'original'} />
+          <ProductBuyBox product={product} category="original" />
         </div>
       </section>
 
       {/* Visual Product Storytelling Section (matching Folotoy's visual banners) */}
-      <ProductStorySection productTitle={product.title} isDiscover={isDiscover} />
+      <ProductStorySection productTitle={product.title} />
 
       {/* Live Interactive Voice Demo Simulator */}
       <ProductDemoSection productTitle={product.title} />
@@ -202,7 +192,7 @@ export default async function ProductPage({params}:{params:Promise<{handle:strin
               <StoreProductCard
                 key={p.id}
                 product={p}
-                category={isDiscover ? 'discover' : 'original'}
+                category="original"
               />
             ))}
           </div>
@@ -213,7 +203,7 @@ export default async function ProductPage({params}:{params:Promise<{handle:strin
       <TrustStrip />
 
       {/* Mobile & Desktop Floating Sticky Bar for Quick Add */}
-      <MobileStickyBar product={product} category={isDiscover ? 'discover' : 'original'} />
+      <MobileStickyBar product={product} category="original" />
     </main>
   );
 }

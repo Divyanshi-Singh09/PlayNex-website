@@ -39,7 +39,7 @@ export default function SiteFooter() {
             />
           </div>
           <p>
-            PlayNex original creations and thoughtfully curated discoveries.<br />
+            PlayNex original creations engineered for meaningful connection.<br />
             Connection, at every age.
           </p>
 
@@ -115,8 +115,8 @@ export default function SiteFooter() {
           <div>
             <span>EXPLORE</span>
             <Link href="/shop">Shop PlayNex</Link>
-            <Link href="/discover">Discover · dropshipped finds</Link>
             <Link href="/experience">Experience</Link>
+            <Link href="/technology">Technology</Link>
           </div>
           <div>
             <span>PLAYNEX</span>

@@ -392,7 +392,7 @@ export default function CartDrawer() {
                       <div className="bag-line" key={item.id}>
                         <div className="bag-thumb">{item.image ? <img src={item.image} alt="" /> : <span>✳</span>}</div>
                         <div className="bag-line-copy">
-                          <span className="micro-label">{item.category === 'discover' ? 'CURATED FIND' : 'PLAYNEX'}</span>
+                          <span className="micro-label">PLAYNEX</span>
                           <strong>{item.title}</strong>
                           <small>{item.variantTitle === 'Default Title' ? '' : item.variantTitle}</small>
                           <span>{price(Number(item.amount) * item.quantity, item.currency)}</span>

@@ -194,14 +194,11 @@ export default function AccountPage() {
                 <span className="empty-box-icon">📦</span>
                 <h3>No orders placed yet</h3>
                 <p>
-                  When you purchase PlayNex items or dropshipped finds, your tracking details and order receipts will appear right here.
+                  When you purchase PlayNex items, your tracking details and order receipts will appear right here.
                 </p>
                 <div className="empty-orders-buttons">
                   <Link href="/shop" className="button button-blue">
                     Browse PlayNex items ↗
-                  </Link>
-                  <Link href="/discover" className="button button-outline">
-                    Explore Discover ↗
                   </Link>
                 </div>
               </div>

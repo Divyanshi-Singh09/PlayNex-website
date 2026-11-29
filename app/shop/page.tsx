@@ -33,8 +33,8 @@ export default async function Shop() {
               <a href="#playnex-catalog" className="button button-blue">
                 Explore PlayNex items <Arrow size={17} />
               </a>
-              <Link href="/discover" className="button button-outline">
-                Dropshipped finds (Discover) ↗
+              <Link href="/experience" className="button button-outline">
+                Try the interactive demo ↗
               </Link>
             </div>
             <div className="store-subnote">
@@ -59,29 +59,8 @@ export default async function Shop() {
             </h2>
           </div>
           <p className="section-explainer">
-            Every PlayNex item is created with purpose and care. Looking for third-party curated or dropshipped items? Visit our dedicated Discover section.
+            Every PlayNex item is created with purpose and care, engineered to bring people closer through natural conversation, tactile warmth, and thoughtful design.
           </p>
-        </div>
-
-        <div className="shop-collections">
-          <div className="collection-intro original-collection">
-            <span>01 / PLAYNEX ORIGINALS</span>
-            <h3>
-              Official PlayNex<br />
-              Creations
-            </h3>
-            <div className="collection-symbol">✳</div>
-            <strong>Browse below ↓</strong>
-          </div>
-          <Link href="/discover" className="collection-intro discover-collection">
-            <span>02 / PLAYNEX DISCOVER</span>
-            <h3>
-              Curated dropshipped<br />
-              innovations
-            </h3>
-            <div className="collection-symbol">✺</div>
-            <strong>Explore Discover ↗</strong>
-          </Link>
         </div>
 
         <div className="shop-products-head">
@@ -107,9 +86,6 @@ export default async function Shop() {
               Add products in your Shopify Admin and assign them to the <strong>Playnex Product</strong> collection (handle: <code>playnex-product</code>) to display them here live for customers.
             </p>
             <div className="hero-buttons">
-              <Link href="/discover" className="button button-outline">
-                View Discover edit ↗
-              </Link>
               <Link href="/contact" className="button button-blue">
                 Contact team ↗
               </Link>

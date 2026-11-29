@@ -27,7 +27,7 @@ npm run dev
 |---|---|
 | `/` | Expansive homepage, server-rendered storytelling, live Shopify Perspectives |
 | `/shop` | Combined original + independent curated products |
-| `/discover` | Dedicated dropship / third-party product landing page |
+| `/discover` | Redirects to `/shop` |
 | `/products/[handle]` | Shopify product variants, stock, price, JSON-LD and bag |
 | `/companions` and `/companions/[handle]` | Companion concepts and product storytelling |
 | `/about`, `/our-story`, `/technology`, `/safety` | Human-focused brand narrative, science, responsible design |

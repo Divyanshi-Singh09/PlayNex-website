@@ -6,14 +6,14 @@ export default function HomeCommerceShowcase() {
     <section className="wrap home-commerce section" data-reveal>
       <div className="section-split">
         <div>
-          <Eyebrow>EXPLORE / SHOP & DISCOVER</Eyebrow>
+          <Eyebrow>EXPLORE / PLAYNEX CREATIONS</Eyebrow>
           <h2>
-            Two worlds<br />
-            <em>One purpose</em>
+            PlayNex Items<br />
+            <em>Engineered for connection</em>
           </h2>
         </div>
         <p className="section-explainer">
-          Explore official PlayNex items engineered for connection, alongside a curated edit of dropshipped finds from independent makers around the world.
+          Explore official PlayNex items crafted for curiosity, bedtime storytelling, and natural conversation.
         </p>
       </div>
 
@@ -31,16 +31,16 @@ export default function HomeCommerceShowcase() {
           </div>
         </Link>
 
-        <Link href="/discover" className="home-commerce-tile hct-two">
-          <span className="micro-label">INTRODUCING DISCOVER</span>
+        <Link href="/experience" className="home-commerce-tile hct-two">
+          <span className="micro-label">INTERACTIVE DEMO</span>
           <div className="home-commerce-tile-art">✺</div>
           <div>
             <h3>
-              Dropshipped Finds<br />
-              Curated wonder
+              Interactive Experience<br />
+              Screen-free play
             </h3>
-            <p>Playful gadgets and interactive objects from verified external partners.</p>
-            <strong>Explore Discover ↗</strong>
+            <p>Explore natural voice dialogue and empathetic responses.</p>
+            <strong>Try the experience ↗</strong>
           </div>
         </Link>
       </div>

@@ -10,12 +10,11 @@ import AccountButton from './AccountButton';
 
 const left = [
   {href: '/shop', label: 'Shop'},
-  {href: '/discover', label: 'Discover'}
+  {href: '/experience', label: 'Experience'}
 ];
 
 const right = [
   {href: '/#voices', label: 'Voices'},
-  {href: '/experience', label: 'Experience'},
   {href: '/about', label: 'About us'},
   {href: '/technology', label: 'Technology'}
 ];
@@ -47,8 +46,8 @@ export default function SiteHeader() {
     <>
       <div className="announcement">
         <span className="announcement-diamond">✳</span> Built for moments that matter.{' '}
-        <Link href="/discover">
-          Discover something new <Arrow size={13} />
+        <Link href="/shop">
+          Explore the collection <Arrow size={13} />
         </Link>
       </div>
 

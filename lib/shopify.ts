@@ -62,36 +62,13 @@ export const PLAYNEX_COLLECTION_HANDLES = [
 // Flexible tags & collection identifiers that designate a product as a Dropshipped / Discover item
 export const DROPSHIP_TAGS = ['dropship', 'dropshipped', 'discover', 'curated', 'partner', 'thirdparty'];
 
-/** Check whether a product belongs to Discover / Dropshipped (by collection, tag, vendor, or product type) */
-export function isDiscoverProduct(product: {
+/** Check whether a product belongs to Discover / Dropshipped */
+export function isDiscoverProduct(_product?: {
   tags?: string[];
   collectionHandles?: string[];
   vendor?: string;
   productType?: string;
 } | null | undefined): boolean {
-  if (!product) return false;
-
-  // 1. Check collection handles (e.g. dropship-products, playnex-discover, discover, dropship)
-  const inDiscoverCollection = product.collectionHandles?.some((h) => {
-    const clean = h.toLowerCase().trim();
-    return (
-      DISCOVER_COLLECTION_HANDLES.includes(clean) ||
-      clean === SHOPIFY_DISCOVER_HANDLE.toLowerCase().trim()
-    );
-  });
-  if (inDiscoverCollection) return true;
-
-  // 2. Check tags (e.g. "dropship", "discover", "curated")
-  const hasDropshipTag = product.tags?.some((t) =>
-    DROPSHIP_TAGS.includes(t.toLowerCase().trim())
-  );
-  if (hasDropshipTag) return true;
-
-  // 3. Check productType or vendor
-  if (product.productType && DROPSHIP_TAGS.includes(product.productType.toLowerCase().trim())) {
-    return true;
-  }
-
   return false;
 }
 
@@ -390,39 +367,16 @@ export async function getStoreProduct(handle: string): Promise<StoreProduct | nu
 }
 
 /**
- * Fetch all Dropshipped products for the Discover section (/discover).
- * Uses Shopify collection 'dropship-products' (or configured discover collection),
- * with fallback to tags (dropship, discover, curated).
+ * Fetch products for the Discover section (deprecated: dropshipping removed).
  */
-export async function getDiscoverProducts(limit = 150): Promise<StoreProduct[]> {
-  if (!shopifyEnabled) return [];
-
-  // 1. Try primary configured collection (e.g. 'dropship-products')
-  let products = await getCollectionProducts(SHOPIFY_DISCOVER_HANDLE, limit);
-
-  // 2. Fallbacks to other known dropship collection handles
-  if (products.length === 0) {
-    for (const h of DISCOVER_COLLECTION_HANDLES) {
-      if (h !== SHOPIFY_DISCOVER_HANDLE) {
-        products = await getCollectionProducts(h, limit);
-        if (products.length > 0) break;
-      }
-    }
-  }
-
-  // 3. Tag / metadata fallback across all products
-  if (products.length === 0) {
-    const all = await getStoreProducts();
-    products = all.filter((p) => isDiscoverProduct(p));
-  }
-
-  return products.slice(0, limit);
+export async function getDiscoverProducts(): Promise<StoreProduct[]> {
+  return [];
 }
 
 /**
  * Fetch official PlayNex items for the Shop section (/shop).
  * Uses Shopify collection 'playnex-product' (or configured originals collection),
- * with fallback to all products excluding dropshipped items.
+ * with fallback to all store products.
  */
 export async function getPlayNexProducts(limit = 150): Promise<StoreProduct[]> {
   if (!shopifyEnabled) return [];
@@ -440,10 +394,9 @@ export async function getPlayNexProducts(limit = 150): Promise<StoreProduct[]> {
     }
   }
 
-  // 3. Fallback: all store products minus discover/dropship products
+  // 3. Fallback: all store products
   if (products.length === 0) {
-    const all = await getStoreProducts();
-    products = all.filter((p) => !isDiscoverProduct(p));
+    products = await getStoreProducts();
   }
 
   return products.slice(0, limit);

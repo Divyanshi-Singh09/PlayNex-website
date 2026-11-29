@@ -164,7 +164,7 @@ export function ShopGrid({
             <StoreProductCard
               key={p.id}
               product={p}
-              category={category === 'all' ? (curatedIds.includes(p.id) ? 'discover' : 'original') : category}
+              category="original"
             />
           ))}
         </div>
@@ -237,12 +237,12 @@ export function StoreProductCard({
             <small>IMAGE COMING SOON</small>
           </div>
         )}
-        <span className="store-product-chip">{category === 'discover' ? 'DROPSHIPPED' : 'PLAYNEX'}</span>
+        <span className="store-product-chip">PLAYNEX</span>
       </div>
       <div className="store-product-caption">
         <div>
           <span className="micro-label">
-            {product.vendor || (category === 'discover' ? 'DROPSHIP PARTNER' : 'PLAYNEX')}
+            {product.vendor || 'PLAYNEX'}
           </span>
           <h3>{product.title}</h3>
           <p>{product.description}</p>

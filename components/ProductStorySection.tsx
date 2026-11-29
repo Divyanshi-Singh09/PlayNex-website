@@ -3,10 +3,9 @@ import Image from 'next/image';
 
 interface ProductStoryProps {
   productTitle?: string;
-  isDiscover?: boolean;
 }
 
-export default function ProductStorySection({productTitle = 'PlayNex Companion', isDiscover = false}: ProductStoryProps) {
+export default function ProductStorySection({productTitle = 'PlayNex Companion'}: ProductStoryProps) {
   return (
     <section id="story" className="folotoy-story-section wrap">
       {/* Editorial Header */}
