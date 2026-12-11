@@ -5035,7 +5035,7 @@ p {
 
 .store-float-note {
   position: absolute;
-  z-index: 2;
+  z-index: 5;
   border: 1px solid rgba(255, 255, 255, .86);
   background: rgba(255, 255, 255, .57);
   backdrop-filter: blur(15px);
@@ -14652,18 +14652,21 @@ div[data-nextjs-toast-wrapper],
 
 @media (prefers-reduced-motion: reduce) {
   .hero-art .hero-mascot-figure,
-  .spotlight-soft .hero-mascot-figure {
+  .spotlight-soft .hero-mascot-figure,
+  .store-hero-visual .hero-mascot-figure {
     animation: none !important;
   }
 }
 
-.spotlight-soft .visual-stage {
+.spotlight-soft .visual-stage,
+.store-hero-visual .visual-stage {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.spotlight-soft .visual-warm-halo {
+.spotlight-soft .visual-warm-halo,
+.store-hero-visual .visual-warm-halo {
   position: absolute;
   width: 72%;
   aspect-ratio: 1.15;
@@ -14679,7 +14682,8 @@ div[data-nextjs-toast-wrapper],
   pointer-events: none;
 }
 
-.spotlight-soft .hero-mascot-figure {
+.spotlight-soft .hero-mascot-figure,
+.store-hero-visual .hero-mascot-figure {
   position: relative;
   z-index: 4;
   width: min(86%, 430px);
@@ -14690,7 +14694,8 @@ div[data-nextjs-toast-wrapper],
   will-change: transform;
 }
 
-.spotlight-soft .hero-mascot-img {
+.spotlight-soft .hero-mascot-img,
+.store-hero-visual .hero-mascot-img {
   width: 100%;
   height: auto;
   max-height: 350px;
@@ -14701,11 +14706,13 @@ div[data-nextjs-toast-wrapper],
 }
 
 @media (max-width: 680px) {
-  .spotlight-soft .hero-mascot-figure {
+  .spotlight-soft .hero-mascot-figure,
+  .store-hero-visual .hero-mascot-figure {
     width: min(88%, 310px);
   }
 
-  .spotlight-soft .hero-mascot-img {
+  .spotlight-soft .hero-mascot-img,
+  .store-hero-visual .hero-mascot-img {
     max-height: 235px;
   }
 }

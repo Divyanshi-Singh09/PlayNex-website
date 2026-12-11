@@ -1,14 +1,14 @@
-import type {Metadata} from 'next';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import {getPlayNexProducts} from '@/lib/shopify';
-import {ShopGrid} from '@/components/ShopControls';
+import { getPlayNexProducts } from '@/lib/shopify';
+import { ShopGrid } from '@/components/ShopControls';
 import CompanionVisual from '@/components/CompanionVisual';
-import {Eyebrow, BottomCTA} from '@/components/Shared';
-import {Arrow} from '@/components/Icons';
+import { Eyebrow, BottomCTA } from '@/components/Shared';
+import { Arrow } from '@/components/Icons';
 import TrustStrip from '@/components/TrustStrip';
 
 export const metadata: Metadata = {
-  alternates: {canonical: '/shop'},
+  alternates: { canonical: '/shop' },
   title: 'Shop PlayNex Items | Official Store',
   description: 'Explore official PlayNex items and experiences designed for connection, imagination, and moments that matter.'
 };
@@ -43,7 +43,7 @@ export default async function Shop() {
           </div>
           <div className="store-hero-visual">
             <div className="store-float-note float-a">✳ Made for connection</div>
-            <CompanionVisual variant="blue" small cards={false} />
+            <CompanionVisual variant="blue" small cards={false} mascot />
             <div className="store-float-note float-b">♡ PlayNex Original</div>
           </div>
         </div>
