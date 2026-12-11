@@ -1,6 +1,7 @@
 'use client';
 
 import React, {useState, useEffect} from 'react';
+import Image from 'next/image';
 import {Volume, Pause, Spark} from './Icons';
 
 interface DemoScenario {
@@ -19,9 +20,9 @@ const DEMO_SCENARIOS: DemoScenario[] = [
     icon: '🌙',
     category: 'Bedtime Routine',
     title: 'Soothing Bedtime Story',
-    userPrompt: 'Can you tell me a bedtime story about a sleepy little cloud?',
+    userPrompt: 'Can you tell me a bedtime story about the wise little owl?',
     companionReply:
-      'Once upon a twilight sky, a fluffy little cloud named Cirro was floating gently over misty pine forests. As the moon lit up the starry valley, Cirro tucked into a soft, warm breeze, closed his sleepy eyes, and drifted into the sweetest dreams.',
+      'Once upon a twilight grove, a wise little owl tucked his storybook under one soft wing and listened to the gentle hum of a golden tanpura drifting through the pines. As the stars blinked awake above, every leaf whispered goodnight.',
     voiceNote: 'Calm, gentle pacing to help children relax and fall asleep naturally.'
   },
   {
@@ -188,7 +189,15 @@ export default function ProductDemoSection({
           {/* Top Status Bar */}
           <div className="demo-viewer-topbar">
             <div className="demo-viewer-companion-info">
-              <span className="demo-avatar-glow">🧸</span>
+              <span className="demo-avatar-glow">
+                <Image
+                  src="/images/mascots-duo.png"
+                  width={54}
+                  height={38}
+                  alt="PlayNex Mascots"
+                  className="demo-avatar-glow-img"
+                />
+              </span>
               <div>
                 <strong>{productTitle}</strong>
                 <span className="demo-online-tag">

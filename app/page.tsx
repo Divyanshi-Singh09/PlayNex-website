@@ -76,8 +76,8 @@ export default async function Home() {
               </div>
             </div>
             <div className="hero-art">
-              <CompanionVisual />
-              <div className="art-caption">VISUAL EXPLORATION / PLAYNEX TECHNOLOGIES</div>
+              <CompanionVisual mascot="duo" priority />
+              <div className="art-caption">PLAYNEX MASCOTS / STORYTELLER &amp; WISE OWL</div>
             </div>
           </div>
           <div className="hero-rail wrap">
@@ -156,9 +156,9 @@ export default async function Home() {
         <div className="spotlight-layout wrap">
           <div className="spotlight-image" data-reveal>
             <div className="spotlight-soft">
-              <CompanionVisual variant="peach" small cards={false} />
+              <CompanionVisual variant="peach" mascot="duo" cards={false} />
             </div>
-            <span className="spotlight-tag">DESIGNED AROUND THE HUMAN EXPERIENCE</span>
+            <span className="spotlight-tag">MEET THE PLAYNEX MASCOTS · STORYTELLER &amp; WISE OWL</span>
           </div>
           <div className="spotlight-copy" data-reveal>
             <Eyebrow>02 / MORE THAN A PRODUCT</Eyebrow>
@@ -227,7 +227,7 @@ export default async function Home() {
         <div className="concept-cards">
           <Link href="/shop" className="concept-card concept-blue" data-reveal>
             <div className="concept-number">01 / PLAYNEX ORIGINALS<ArrowUp size={17} /></div>
-            <div className="concept-art"><CompanionVisual variant="blue" small cards={false} /></div>
+            <div className="concept-art"><CompanionVisual variant="blue" mascot="duo" small cards={false} /></div>
             <div className="concept-title">
               <span>OFFICIAL STORE</span>
               <h3>PlayNex Items</h3>
@@ -236,7 +236,7 @@ export default async function Home() {
           </Link>
           <Link href="/technology" className="concept-card concept-mint" data-reveal>
             <div className="concept-number">02 / TECHNOLOGY<ArrowUp size={17} /></div>
-            <div className="concept-art"><CompanionVisual variant="mint" small cards={false} /></div>
+            <div className="concept-art"><CompanionVisual variant="mint" mascot="owl" small cards={false} /></div>
             <div className="concept-title">
               <span>INNOVATION</span>
               <h3>Thoughtful Tech</h3>
@@ -245,7 +245,7 @@ export default async function Home() {
           </Link>
           <Link href="/experience" className="concept-card concept-peach" data-reveal>
             <div className="concept-number">03 / CONVERSATION<ArrowUp size={17} /></div>
-            <div className="concept-art"><CompanionVisual variant="peach" small cards={false} /></div>
+            <div className="concept-art"><CompanionVisual variant="peach" mascot="sage" small cards={false} /></div>
             <div className="concept-title">
               <span>INTERACTIVE</span>
               <h3>Experience</h3>

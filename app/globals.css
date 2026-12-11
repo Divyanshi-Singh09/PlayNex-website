@@ -5494,3 +5494,484 @@ div[data-nextjs-toast-wrapper],
     top: 60px;
   }
 }
+
+
+/* ==========================================================================
+   V5 — MASCOT STAGE & ELEVATED WEBSITE PRESENCE
+   Replaces conceptual CSS clouds with PlayNex's created mascots and refines
+   typography, lighting, navigation legibility, and surface depth.
+   ========================================================================== */
+
+:root {
+  --muted: #53697c;
+}
+
+/* Crisp, balanced editorial letter-spacing on headings */
+h1, h2, h3 {
+  letter-spacing: -0.032em;
+}
+
+.hero-content h1 {
+  letter-spacing: -0.038em;
+  line-height: 1.12;
+}
+
+.home-letter-intro h2 {
+  letter-spacing: -0.042em;
+}
+
+.home-vision-inner h2 {
+  letter-spacing: -0.045em;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+/* Header & Announcement presence */
+.announcement {
+  min-height: 38px;
+  font-size: 11.5px;
+  letter-spacing: 0.025em;
+}
+
+.nav-links {
+  gap: clamp(16px, 1.8vw, 30px);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nav-links a:not(.nav-cta) {
+  position: relative;
+  padding: 6px 2px;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:not(.nav-cta)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-links a:not(.nav-cta):hover::after,
+.nav-links a.active::after {
+  transform: scaleX(1);
+}
+
+.nav-cta {
+  font-size: 12.5px;
+  padding: 10px 18px;
+  font-weight: 680;
+  box-shadow: 0 2px 10px rgba(0, 91, 187, 0.08);
+}
+
+/* Hero atmospheric lighting tailored to PlayNex navy + warm mascot glow */
+.hero-panel {
+  background:
+    radial-gradient(circle at 75% 54%, rgba(255, 198, 122, 0.14) 0%, transparent 42%),
+    radial-gradient(ellipse at 86% 42%, #1d5ca3 0%, #123c75 30%, #0c2950 60%, #071a34 100%);
+  box-shadow: 0 24px 64px rgba(5, 22, 46, 0.2);
+}
+
+.hero-content > p:not(.eyebrow) {
+  font-size: 16px;
+  color: #d3e4f5;
+  max-width: 500px;
+}
+
+.hero-buttons .button {
+  box-shadow: 0 12px 28px rgba(4, 24, 54, 0.26);
+}
+
+.hero-micro {
+  font-size: 10.5px;
+  margin-top: 56px;
+  color: #b7d2eb;
+}
+
+.hero-rail {
+  font-size: 10px;
+  color: #b5d2ed;
+}
+
+.art-caption {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: #93b7db;
+}
+
+.welcome-divider {
+  min-height: 112px;
+  font-size: 15px;
+  border-bottom: 1px solid #edf3f8;
+}
+
+/* Mascot Visual Stage (replaces old CSS cloud blob) */
+@keyframes mascotFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-11px);
+  }
+}
+
+.visual-stage {
+  min-height: 410px;
+}
+
+.visual-warm-halo {
+  position: absolute;
+  width: 68%;
+  aspect-ratio: 1.15;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 212, 148, 0.22) 0%,
+    rgba(116, 216, 247, 0.12) 48%,
+    transparent 74%
+  );
+  filter: blur(14px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.visual-peach .visual-warm-halo,
+.visual-mint .visual-warm-halo {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 200, 128, 0.28) 0%,
+    rgba(130, 214, 236, 0.12) 52%,
+    transparent 76%
+  );
+}
+
+.visual-ground {
+  width: 66%;
+  height: 10%;
+  bottom: 9%;
+  left: 17%;
+  background: radial-gradient(ellipse, rgba(4, 16, 36, 0.52), transparent 70%);
+  filter: blur(11px);
+  z-index: 2;
+}
+
+.visual-mint .visual-ground,
+.visual-peach .visual-ground,
+.concept-art .visual-ground,
+.store-hero-visual .visual-ground {
+  background: radial-gradient(ellipse, rgba(16, 46, 72, 0.22), transparent 70%);
+}
+
+.experience-hero-art .visual-ground {
+  background: radial-gradient(ellipse, rgba(4, 16, 36, 0.5), transparent 70%);
+}
+
+.mascot-stage-figure {
+  position: relative;
+  z-index: 4;
+  width: min(88%, 510px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: mascotFloat 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mascot-kind-sage .mascot-stage-figure {
+  width: min(56%, 275px);
+}
+
+.mascot-kind-owl .mascot-stage-figure {
+  width: min(60%, 290px);
+}
+
+.mascot-stage-img {
+  width: 100%;
+  height: auto;
+  max-height: 410px;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 38px rgba(4, 18, 40, 0.36));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.spotlight-image .mascot-stage-img,
+.concept-art .mascot-stage-img,
+.store-hero-visual .mascot-stage-img {
+  filter: drop-shadow(0 18px 28px rgba(14, 48, 78, 0.16));
+}
+
+.visual-small {
+  min-height: 255px;
+}
+
+.visual-small .mascot-stage-figure {
+  width: min(84%, 290px);
+}
+
+.visual-small.mascot-kind-sage .mascot-stage-figure {
+  width: min(52%, 175px);
+}
+
+.visual-small.mascot-kind-owl .mascot-stage-figure {
+  width: min(56%, 195px);
+}
+
+.visual-small .mascot-stage-img {
+  max-height: 225px;
+}
+
+/* Floating glass callouts framed cleanly around the mascots */
+.float-glass {
+  padding: 12px 15px;
+  border-radius: 14px;
+  border: 1px solid rgba(226, 245, 255, 0.36);
+  background: linear-gradient(135deg, rgba(16, 48, 88, 0.62), rgba(24, 72, 126, 0.38));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 16px 40px rgba(2, 16, 40, 0.24), inset 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.float-glass strong {
+  font-size: 11.5px;
+  color: #ffffff;
+}
+
+.float-glass small {
+  font-size: 10px;
+  color: #cce5fa;
+}
+
+.float-top {
+  top: 7%;
+  right: 1%;
+}
+
+.float-bottom {
+  bottom: 11%;
+  left: 0%;
+}
+
+/* Spotlight & Concept Cards elevated surfaces */
+.companion-spotlight {
+  background: linear-gradient(180deg, #f8fbfd 0%, #f3f8fb 100%);
+  padding: 104px 0;
+}
+
+.spotlight-image {
+  background: radial-gradient(ellipse at 50% 48%, #fffdf9 0%, #f3f6f9 50%, #e4eef6 100%);
+  border: 1px solid rgba(21, 78, 122, 0.08);
+  box-shadow: 0 22px 54px rgba(10, 44, 74, 0.06);
+}
+
+.spotlight-image .mascot-stage-figure {
+  width: min(88%, 470px);
+}
+
+.spotlight-tag {
+  font-size: 10px;
+  color: #4f748f;
+}
+
+.belief-card,
+.concept-card,
+.moment-card {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.belief-card {
+  border: 1px solid rgba(15, 65, 108, 0.08);
+}
+
+.belief-dark {
+  border-color: rgba(160, 215, 255, 0.16);
+}
+
+.concept-card {
+  border: 1px solid rgba(15, 65, 108, 0.08);
+  min-height: 465px;
+}
+
+.concept-art {
+  min-height: 255px;
+}
+
+.concept-art .visual-stage {
+  min-height: 255px;
+}
+
+/* Moments Stage Mascot Cameos (replaces .moment-cloud) */
+.moment-mascot-halo {
+  position: relative;
+  margin: 12px auto 6px;
+  width: 195px;
+  height: 195px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 38% 30%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.25) 68%, transparent 100%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 18px 40px rgba(16, 62, 75, 0.12),
+    inset 0 0 24px rgba(255, 255, 255, 0.65);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.moment-card:hover .moment-mascot-halo {
+  transform: translateY(-6px) scale(1.04);
+}
+
+.moment-mascot-sage {
+  background: radial-gradient(circle at 38% 30%, rgba(255, 252, 245, 0.9), rgba(255, 232, 216, 0.38) 68%, transparent 100%);
+}
+
+.moment-mascot-img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 20px rgba(20, 48, 66, 0.18));
+}
+
+/* Conversation Demo Avatars */
+.demo-avatar {
+  overflow: hidden;
+  padding: 4px;
+  background: linear-gradient(135deg, #e2f4fc, #fff6ea);
+  border: 1px solid #cce3f2;
+}
+
+.demo-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.demo-avatar-glow {
+  width: 52px;
+  height: 52px;
+  padding: 5px;
+  background: linear-gradient(135deg, #e0f2fe, #fff4e6);
+  border: 1px solid #cce3f5;
+}
+
+.demo-avatar-glow-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Store & Experience hero visual adjustments for mascots */
+.store-hero-visual .mascot-stage-figure {
+  width: min(92%, 470px);
+}
+
+.store-hero-visual .mascot-stage-img {
+  max-height: 390px;
+}
+
+.experience-hero-art .mascot-stage-figure {
+  width: min(88%, 460px);
+}
+
+/* Responsive adjustments for the mascot stage */
+@media (max-width: 960px) {
+  .hero-art {
+    height: auto;
+    min-height: 410px;
+  }
+
+  .hero-art .visual-stage {
+    min-height: 410px;
+    height: 410px;
+  }
+
+  .mascot-stage-img {
+    max-height: 330px;
+  }
+
+  .spotlight-image {
+    min-height: 440px;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-art {
+    height: auto;
+    min-height: 320px;
+    margin-top: 8px;
+  }
+
+  .hero-art .visual-stage {
+    min-height: 320px;
+    height: 320px;
+  }
+
+  .mascot-stage-figure {
+    width: min(92%, 340px);
+  }
+
+  .mascot-stage-img {
+    max-height: 255px;
+  }
+
+  .float-glass {
+    padding: 8px 10px;
+    border-radius: 11px;
+  }
+
+  .float-glass strong {
+    font-size: 9px;
+  }
+
+  .float-glass small {
+    font-size: 8px;
+  }
+
+  .float-top {
+    top: 4%;
+    right: 0;
+  }
+
+  .float-bottom {
+    bottom: 8%;
+    left: 0;
+  }
+
+  .spotlight-image {
+    min-height: 360px;
+  }
+
+  .spotlight-soft .visual-stage {
+    min-height: 360px;
+    height: 360px;
+  }
+
+  .moment-mascot-halo {
+    width: 156px;
+    height: 156px;
+  }
+
+  .store-hero-visual {
+    height: 320px;
+  }
+
+  .store-hero-visual .visual-stage {
+    min-height: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-stage-figure {
+    animation: none !important;
+  }
+}
