@@ -75,7 +75,7 @@ export default function AccountPage() {
             <div className="account-avatar-circle">
               {user.firstName ? user.firstName[0].toUpperCase() : 'U'}
             </div>
-            <div>
+            <div className="account-header-copy">
               <span className="account-verified-chip">✓ Verified Shopify Customer</span>
               <h1>Welcome back, {user.firstName || user.displayName || 'Customer'}</h1>
               <p className="account-email-sub">{user.email}</p>
@@ -95,7 +95,7 @@ export default function AccountPage() {
             </Link>
             <button
               type="button"
-              className="button button-outline"
+              className="button button-outline account-signout-btn"
               onClick={handleLogout}
             >
               Sign out
