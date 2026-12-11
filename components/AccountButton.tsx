@@ -5,7 +5,13 @@ import Link from 'next/link';
 import {useAuth} from './AuthProvider';
 import {UserIcon} from './Icons';
 
-export default function AccountButton({mobile = false}: {mobile?: boolean}) {
+export default function AccountButton({
+  mobile = false,
+  onNavigate
+}: {
+  mobile?: boolean;
+  onNavigate?: () => void;
+}) {
   const {user, openAuthModal, logout} = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -26,26 +32,29 @@ export default function AccountButton({mobile = false}: {mobile?: boolean}) {
     if (user) {
       return (
         <div className="mobile-account-card">
-          <Link href="/account" className="mobile-account-info-link">
+          <Link href="/account" className="mobile-account-info-link" onClick={onNavigate}>
             <div className="mobile-account-info">
               <span className="mobile-account-avatar">
                 {user.firstName ? user.firstName[0].toUpperCase() : 'U'}
               </span>
-              <div>
+              <div className="mobile-account-text">
                 <strong>{user.firstName || user.displayName || 'Account'}</strong>
                 <small>{user.email}</small>
-                <span className="mobile-account-orders-link">View orders & account →</span>
+                <span className="mobile-account-orders-link">View orders &amp; account →</span>
               </div>
             </div>
           </Link>
           <div className="mobile-account-btns-row">
-            <Link href="/account?edit=1" className="mobile-account-edit-link">
+            <Link href="/account?edit=1" className="mobile-account-edit-link" onClick={onNavigate}>
               ✎ Edit Profile
             </Link>
             <button
               type="button"
               className="mobile-account-logout-btn"
-              onClick={logout}
+              onClick={() => {
+                onNavigate?.();
+                logout();
+              }}
             >
               Sign out
             </button>
@@ -58,7 +67,10 @@ export default function AccountButton({mobile = false}: {mobile?: boolean}) {
         <button
           type="button"
           className="mobile-account-signin-btn"
-          onClick={() => openAuthModal()}
+          onClick={() => {
+            onNavigate?.();
+            openAuthModal();
+          }}
         >
           <UserIcon size={18} />
           <span>Sign In / Create Account</span>

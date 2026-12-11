@@ -8925,7 +8925,7 @@ svg {
 
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   position: relative;
 }
@@ -9353,26 +9353,29 @@ body {
   .mobile-nav {
     display: flex;
     position: fixed;
-    z-index: 49;
-    top: 72px;
+    z-index: 200;
+    inset: 0;
+    top: 0;
     left: 0;
     right: 0;
-    height: calc(100dvh - 72px);
+    bottom: 0;
+    height: 100dvh;
     background: #ffffff;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 24px 28px 40px;
+    justify-content: flex-start;
+    padding: max(14px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transform: translateY(-8px);
     transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
+    overflow: hidden;
   }
 
   .mobile-nav.open {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transform: translateY(0);
   }
 
@@ -9380,10 +9383,12 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 18px;
+    min-height: 58px;
+    padding-bottom: 14px;
     border-bottom: 1px solid #e8eff3;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     width: 100%;
+    flex-shrink: 0;
   }
 
   .mobile-nav-logo {
@@ -9392,29 +9397,123 @@ body {
   }
 
   .mobile-nav-logo img {
-    height: 38px !important;
+    height: 36px !important;
     width: auto !important;
-    max-width: 155px !important;
+    max-width: 150px !important;
     object-fit: contain !important;
     display: block !important;
   }
 
   .mobile-nav-close-btn {
-    background: #f1f6fa;
-    border: 0;
+    background: #f2f7fb;
+    border: 1px solid #e1ecf4;
     color: var(--ink);
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: background 0.2s ease, border-color 0.2s ease;
+    flex-shrink: 0;
   }
 
   .mobile-nav-close-btn:hover {
     background: #e4eef6;
+    border-color: #c9dfef;
+  }
+
+  .mobile-nav-links {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 0 12px;
+  }
+
+  .mobile-nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 16px;
+    background: #f8fbfd;
+    border: 1px solid #e6eff6;
+    border-radius: 14px;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    color: var(--ink);
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  }
+
+  .mobile-nav-links a:hover,
+  .mobile-nav-links a:active,
+  .mobile-nav-links a.active {
+    background: #eef6ff;
+    border-color: #c6e0f7;
+    color: var(--blue);
+  }
+
+  .mobile-nav-index {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #5b8cb0;
+    background: #ffffff;
+    border: 1px solid #e0ecf5;
+    border-radius: 8px;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+  }
+
+  .mobile-nav-links a.active .mobile-nav-index {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #ffffff;
+  }
+
+  .mobile-nav-label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mobile-nav-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #e2edf5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--blue);
+    flex-shrink: 0;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+
+  .mobile-nav-links a:hover .mobile-nav-arrow,
+  .mobile-nav-links a.active .mobile-nav-arrow {
+    background: #dceeff;
+    border-color: #b7daf7;
+    transform: translateX(2px);
+  }
+
+  .mobile-nav-bottom {
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    color: #92a8b5;
+    margin-top: 12px;
+    display: block;
   }
 
   .store-grid {
@@ -9473,38 +9572,64 @@ body {
    6. MOBILE BREAKPOINT (<= 680px)
    -------------------------------------------------------------------------- */
 @media (max-width: 680px) {
+  .announcement {
+    min-height: 32px;
+    padding: 6px 12px;
+    flex-wrap: wrap;
+    text-align: center;
+    row-gap: 2px;
+    line-height: 1.35;
+  }
+
   .site-header {
-    height: 68px;
+    height: 64px;
   }
 
   .nav-container {
-    padding: 0 16px;
+    padding: 0 14px;
+    gap: 8px;
   }
 
   .main-logo {
-    max-width: 150px;
+    max-width: 145px;
+    min-width: 0;
+    flex-shrink: 1;
   }
 
   .main-logo img {
-    height: 35px !important;
-    max-width: 145px !important;
+    height: 34px !important;
+    max-width: 140px !important;
+  }
+
+  .header-tools {
+    gap: 6px;
+    flex-shrink: 0;
   }
 
   .nav-cart {
-    min-width: 42px;
-    height: 40px;
+    min-width: 40px;
+    height: 38px;
     padding: 0 9px;
+    background: #f2f7fb;
+    border: 1px solid #e1ecf4;
+    border-radius: 11px;
   }
 
   .menu-btn {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
   }
 
   .mobile-nav {
-    top: 68px;
-    height: calc(100dvh - 68px);
-    padding: 20px 20px 32px;
+    top: 0;
+    height: 100dvh;
+    padding: max(12px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  }
+
+  .mobile-nav-links a {
+    padding: 14px 14px;
+    font-size: 16px;
   }
 
   .wrap {
@@ -9588,14 +9713,16 @@ body {
   }
 
   .product-price {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
     padding-top: 6px;
   }
 
   .product-price strong {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .product-price span {
@@ -9603,9 +9730,16 @@ body {
   }
 
   .shop-toolbar {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
     gap: 10px;
+  }
+
+  .shop-search-wrapper {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
   }
 
   .shop-search {
@@ -9614,12 +9748,18 @@ body {
   }
 
   .shop-filter {
-    flex: 1;
     min-width: 0;
   }
 
   .shop-filter select {
     width: 100%;
+  }
+
+  .shop-result-count {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-left: 0;
+    text-align: left;
   }
 
   .shop-detail-primary {
@@ -9675,7 +9815,7 @@ body {
    -------------------------------------------------------------------------- */
 @media (max-width: 380px) {
   .site-header {
-    height: 64px;
+    height: 62px;
   }
 
   .nav-container {
@@ -9684,12 +9824,12 @@ body {
 
   .main-logo img {
     height: 30px !important;
-    max-width: 125px !important;
+    max-width: 122px !important;
   }
 
   .mobile-nav {
-    top: 64px;
-    height: calc(100dvh - 64px);
+    top: 0;
+    height: 100dvh;
   }
 
   .store-grid {
@@ -9793,6 +9933,8 @@ body {
   border-radius: 18px;
   width: 100%;
   max-width: 395px;
+  max-height: 90dvh;
+  overflow-y: auto;
   padding: 24px 22px;
   box-shadow: 0 20px 50px rgba(7, 39, 65, 0.20);
   animation: authSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -10470,9 +10612,10 @@ body {
 
 /* Mobile Account Styles */
 .mobile-nav-account {
-  padding-top: 14px;
-  margin-top: 14px;
-  border-top: 1px solid #eef4f8;
+  flex-shrink: 0;
+  padding-top: 12px;
+  margin-top: 8px;
+  border-top: 1px solid #e8eff3;
 }
 
 .mobile-account-signin-btn {
@@ -10481,9 +10624,9 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 48px;
+  height: 46px;
   background: #f1f6fa;
-  border: 1px solid #e1ebf4;
+  border: 1px solid #dbe7f2;
   border-radius: 12px;
   color: #1a4968;
   font-weight: 750;
@@ -10493,54 +10636,70 @@ body {
 
 .mobile-account-card {
   background: #f4f8fb;
-  border: 1px solid #e1ebf4;
+  border: 1px solid #dfeaf3;
   border-radius: 14px;
   padding: 12px 14px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
 }
 
 .mobile-account-info {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
+  min-width: 0;
 }
 
 .mobile-account-avatar {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: #005bbb;
   color: white;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+.mobile-account-text {
+  min-width: 0;
+  flex: 1;
+}
+
 .mobile-account-info strong {
   display: block;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--ink);
+  line-height: 1.25;
 }
 
 .mobile-account-info small {
-  font-size: 10.5px;
-  color: #728c9e;
+  display: block;
+  font-size: 11.5px;
+  color: #6b8699;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .mobile-account-logout-btn {
-  border: 0;
   background: #ffffff;
   border: 1px solid #e2edf6;
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 11px;
+  border-radius: 9px;
+  height: 38px;
+  padding: 0 12px;
+  font-size: 12px;
   font-weight: 700;
   color: #9c3b28;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* --------------------------------------------------------------------------
@@ -11458,21 +11617,25 @@ body {
 }
 
 .mobile-account-btns-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 0;
 }
 
 .mobile-account-edit-link {
-  flex: 1;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   font-size: 12px;
   font-weight: 750;
   color: #005bbb;
-  background: #f0f7ff;
+  background: #eef6ff;
   border: 1px solid #c9e3fd;
-  border-radius: 8px;
-  padding: 8px 12px;
+  border-radius: 9px;
+  padding: 0 12px;
   text-decoration: none;
   transition: all 0.15s ease;
 }
@@ -15388,5 +15551,83 @@ div[data-nextjs-toast-wrapper],
   .deck-story-card,
   .deck-krishna-panel {
     padding: 28px 24px;
+  }
+}
+
+/* Mobile Header, Auth & Sticky Controls Polish */
+@media (max-width: 560px) {
+  .nav-account-pill {
+    height: 38px;
+    padding: 0 9px 0 6px;
+    gap: 5px;
+    border-radius: 11px;
+  }
+
+  .nav-account-avatar {
+    width: 24px;
+    height: 24px;
+    font-size: 10.5px;
+  }
+
+  .nav-account-name {
+    max-width: 56px;
+    font-size: 11px;
+  }
+
+  .nav-account-signin-btn {
+    height: 38px;
+    padding: 0 10px;
+    font-size: 11px;
+    border-radius: 11px;
+  }
+
+  .nav-account-dropdown {
+    right: -40px;
+    width: min(240px, calc(100vw - 24px));
+  }
+
+  .store-float-note {
+    font-size: 10px;
+    padding: 7px 11px;
+    border-radius: 12px;
+  }
+
+  .store-float-note.float-a {
+    left: 6px;
+    top: 10%;
+  }
+
+  .store-float-note.float-b {
+    right: 6px;
+    bottom: 10%;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-account-pill {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .nav-account-name,
+  .nav-account-chevron {
+    display: none;
+  }
+
+  .auth-name-row {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-modal {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  body:has(.mobile-sticky-bar) .scroll-to-top-btn {
+    bottom: 82px;
+    right: 16px;
   }
 }

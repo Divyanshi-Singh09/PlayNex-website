@@ -19,10 +19,39 @@ const right = [
   {href: '/technology', label: 'Technology'}
 ];
 
+const mobileItems = [
+  {href: '/shop', label: 'Shop'},
+  {href: '/experience', label: 'Experience'},
+  {href: '/#voices', label: 'Voices'},
+  {href: '/about', label: 'About Us'},
+  {href: '/technology', label: 'Technology'},
+  {href: '/contact', label: 'Contact'}
+];
+
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const path = usePathname();
+
+  const closeMenu = () => {
+    document.body.style.overflow = '';
+    setOpen(false);
+  };
+
+  const handleMobileNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    closeMenu();
+    if (href.startsWith('/#') && path === '/') {
+      e.preventDefault();
+      const id = href.slice(2);
+      window.history.replaceState(null, '', href);
+      requestAnimationFrame(() => {
+        const el =
+          document.getElementById(id) ||
+          document.querySelector('.home-reviews-slider-section');
+        el?.scrollIntoView({behavior: 'smooth', block: 'start'});
+      });
+    }
+  };
 
   useEffect(() => {
     setOpen(false);
@@ -40,6 +69,15 @@ export default function SiteHeader() {
     return () => {
       document.body.style.overflow = '';
     };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
   return (
@@ -112,13 +150,16 @@ export default function SiteHeader() {
       <div
         id="mobile-site-nav"
         className={`mobile-nav ${open ? 'open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
         aria-hidden={!open}
       >
         <div className="mobile-nav-topbar">
           <Link
             href="/"
             className="mobile-nav-logo"
-            onClick={() => setOpen(false)}
+            onClick={closeMenu}
             aria-label="PlayNex home"
           >
             <Image
@@ -134,38 +175,36 @@ export default function SiteHeader() {
             type="button"
             className="mobile-nav-close-btn"
             aria-label="Close menu"
-            onClick={() => setOpen(false)}
+            onClick={closeMenu}
           >
-            <Close size={24} />
+            <Close size={22} />
           </button>
         </div>
 
-        <div className="mobile-nav-links">
-          {[
-            ...left,
-            ...right,
-            {href: '/our-story', label: 'Our story'},
-            {href: '/safety', label: 'Responsible design'},
-            {href: '/journal', label: 'Journal'},
-            {href: '/faq', label: 'FAQs'},
-            {href: '/contact', label: 'Contact'}
-          ].map((x, i) => (
-            <Link
-              tabIndex={open ? 0 : -1}
-              href={x.href}
-              onClick={() => setOpen(false)}
-              key={x.href}
-            >
-              <span className="mobile-nav-index">{String(i + 1).padStart(2, '0')}</span>
-              {x.label}
-              <Arrow size={18} />
-            </Link>
-          ))}
-        </div>
-        <div className="mobile-nav-account">
-          <AccountButton mobile />
-        </div>
-        <span className="mobile-nav-bottom">PLAYNEX / CONNECT · INTERACT · THRIVE</span>
+        <nav className="mobile-nav-links" aria-label="Mobile menu links">
+          {mobileItems.map((x, i) => {
+            const isActive = x.href.startsWith('/#')
+              ? false
+              : x.href === '/'
+              ? path === '/'
+              : path.startsWith(x.href);
+            return (
+              <Link
+                tabIndex={open ? 0 : -1}
+                href={x.href}
+                className={isActive ? 'active' : ''}
+                onClick={(e) => handleMobileNavClick(e, x.href)}
+                key={x.href}
+              >
+                <span className="mobile-nav-index">{String(i + 1).padStart(2, '0')}</span>
+                <span className="mobile-nav-label">{x.label}</span>
+                <span className="mobile-nav-arrow" aria-hidden="true">
+                  <Arrow size={17} />
+                </span>
+              </Link>
+            );
+          })}
+        </nav>
       </div>
     </>
   );
