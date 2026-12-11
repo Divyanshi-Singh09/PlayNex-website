@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { Eyebrow, BottomCTA } from '@/components/Shared';
-import { Shield, Heart, Check, Spark } from '@/components/Icons';
+import { Shield, Check } from '@/components/Icons';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/safety' },
   title: 'Responsibility & trust',
   description:
-    'Trust is built into the design philosophy: PlayNex’s commitments to privacy & safety, culture & inclusion, human relationships, and evidence & accountability.',
+    'Trust is built into the design philosophy: privacy & safety, culture & inclusion, human relationships, and evidence & accountability.',
 };
 
 export default function Safety() {
@@ -22,7 +22,7 @@ export default function Safety() {
               <em>the design philosophy</em>
             </h1>
             <p>
-              Innovation creates possibilities. Responsibility gives them direction. Here are the commitments guiding how we build interactive companions across life stages.
+              Technology should support people while respecting their choices, privacy and relationships.
             </p>
           </div>
           <div className="shield-art">
@@ -36,53 +36,49 @@ export default function Safety() {
         </div>
       </section>
 
-      <section className="section wrap">
-        <div className="section-split">
-          <div>
-            <Eyebrow>01 / FOUR CORE PILLARS</Eyebrow>
+      {/* Slide 10: RESPONSIBLE INNOVATION — Trust is built into the design philosophy */}
+      <section className="section deck-cream-band">
+        <div className="wrap">
+          <div className="deck-slide-head" data-reveal>
+            <Eyebrow>01 / RESPONSIBLE INNOVATION PILLARS</Eyebrow>
+            <span className="deck-amber-rule" aria-hidden="true" />
             <h2>
-              Care should not
-              <br />
-              be an <em>afterthought</em>
+              Four commitments guiding <em>every companion</em>
             </h2>
+            <p className="deck-lead">
+              Technology should support people while respecting their choices, privacy and relationships.
+            </p>
           </div>
-          <p className="section-explainer">
-            Every companion experience is shaped around four non-negotiable pillars so trust grows alongside curiosity.
-          </p>
-        </div>
-        <div className="safety-grid">
-          <article data-reveal>
-            <span>01 / PRIVACY &amp; SAFETY</span>
-            <Shield size={32} />
-            <h3>Safeguards from the start</h3>
-            <p>
-              Appropriate safeguards, age suitability, and clear data boundaries must be designed and tested for each individual product.
-            </p>
-          </article>
-          <article data-reveal>
-            <span>02 / CULTURE &amp; INCLUSION</span>
-            <Spark size={32} />
-            <h3>Welcoming across lives</h3>
-            <p>
-              Rooted in Indian cultural warmth while embracing diverse voices, comfort levels, and accessibility across all ages.
-            </p>
-          </article>
-          <article data-reveal>
-            <span>03 / HUMAN RELATIONSHIPS</span>
-            <Heart size={32} />
-            <h3>A bridge, not a replacement</h3>
-            <p>
-              Companions should invite shared play, conversation, and offline warmth without emotional manipulation or screen dependency.
-            </p>
-          </article>
-          <article data-reveal>
-            <span>04 / EVIDENCE &amp; ACCOUNTABILITY</span>
-            <Check size={32} />
-            <h3>Back up the important claims</h3>
-            <p>
-              Intended societal and learning outcomes will be validated through user research, real feedback, and documented policies.
-            </p>
-          </article>
+
+          <div className="deck-pillars-grid">
+            <article className="deck-pillar-card bar-teal" data-reveal>
+              <h3>Privacy &amp; safety</h3>
+              <p>
+                Design with appropriate safeguards, privacy-conscious interactions and safe materials in mind.
+              </p>
+            </article>
+
+            <article className="deck-pillar-card bar-gold" data-reveal>
+              <h3>Culture &amp; inclusion</h3>
+              <p>
+                Create experiences that respect different languages, cultural contexts and life stages.
+              </p>
+            </article>
+
+            <article className="deck-pillar-card bar-blue" data-reveal>
+              <h3>Human relationships</h3>
+              <p>
+                Encourage real-world engagement and keep human support central.
+              </p>
+            </article>
+
+            <article className="deck-pillar-card bar-coral" data-reveal>
+              <h3>Evidence &amp; accountability</h3>
+              <p>
+                Use iterative testing and feedback to refine accessibility, safety and usefulness.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 

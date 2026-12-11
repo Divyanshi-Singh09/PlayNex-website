@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Eyebrow, BottomCTA } from '@/components/Shared';
-import { Arrow, Wave, Shield, Spark, Heart } from '@/components/Icons';
+import { Arrow, Wave, Shield, Heart } from '@/components/Icons';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/technology' },
   title: 'Technology & design ideology',
   description:
-    'Start with the person, not the device: PlayNex’s practical framework and responsible innovation pillars.',
+    'Start with the person, not the device: PlayNex’s Understand–Create–Validate framework and responsible innovation pillars.',
 };
 
 export default function Technology() {
@@ -16,17 +16,17 @@ export default function Technology() {
       <section className="inner-hero tech-hero">
         <div className="wrap tech-hero-layout">
           <div>
-            <Eyebrow light>DESIGN IDEOLOGY</Eyebrow>
+            <Eyebrow light>OUR DESIGN IDEOLOGY</Eyebrow>
             <h1>
               Start with the person,
               <br />
               <em>not the device</em>
             </h1>
             <p>
-              A practical framework for turning genuine human needs into meaningful consumer technology — where intelligence fades into the background and human connection stays front and centre.
+              A practical framework for turning genuine human needs into meaningful consumer technology.
             </p>
-            <a href="#principles" className="button button-white">
-              Explore our framework <Arrow size={17} />
+            <a href="#framework" className="button button-white">
+              Explore the framework <Arrow size={17} />
             </a>
           </div>
           <div className="tech-scene">
@@ -54,115 +54,97 @@ export default function Technology() {
         </div>
       </section>
 
-      <section className="section wrap" id="principles">
-        <div className="section-split" data-reveal>
-          <div>
-            <Eyebrow>01 / RESPONSIBLE INNOVATION</Eyebrow>
+      {/* Slide 5: OUR DESIGN IDEOLOGY — Start with the person, not the device */}
+      <section className="section deck-cream-band" id="framework">
+        <div className="wrap">
+          <div className="deck-slide-head" data-reveal>
+            <Eyebrow>OUR DESIGN IDEOLOGY</Eyebrow>
+            <span className="deck-amber-rule" aria-hidden="true" />
             <h2>
-              Trust is built into
-              <br />
-              <em>the design philosophy</em>
+              Understand. Create. <em>Validate.</em>
             </h2>
+            <p className="deck-lead">
+              A practical framework for turning genuine human needs into meaningful consumer technology
+            </p>
           </div>
-          <p className="section-explainer">
-            Intelligent hardware only succeeds when families and individuals understand what it does, how it respects boundaries, and who it is built to serve.
+
+          <div className="deck-ideology-grid">
+            <article className="deck-ideology-card tone-teal" data-reveal>
+              <span className="ideology-num">01</span>
+              <span className="ideology-bar" aria-hidden="true" />
+              <h3>Understand</h3>
+              <p>
+                Listen to families, learners, caregivers and individuals to understand real needs, routines and barriers.
+              </p>
+            </article>
+
+            <article className="deck-ideology-card tone-amber" data-reveal>
+              <span className="ideology-num">02</span>
+              <span className="ideology-bar" aria-hidden="true" />
+              <h3>Create</h3>
+              <p>
+                Translate these needs into intuitive interactions, inclusive experiences and thoughtful physical forms.
+              </p>
+            </article>
+
+            <article className="deck-ideology-card tone-blue" data-reveal>
+              <span className="ideology-num">03</span>
+              <span className="ideology-bar" aria-hidden="true" />
+              <h3>Validate</h3>
+              <p>
+                Prototype, observe usability, gather feedback and refine with safety and accessibility in mind.
+              </p>
+            </article>
+          </div>
+
+          <p className="deck-closing-line">
+            The product is the medium; the experience is the purpose.
           </p>
-        </div>
-        <div className="tech-capability-grid">
-          <article data-reveal>
-            <span className="cap-icon">
-              <Shield size={27} />
-            </span>
-            <small>01 / PRIVACY &amp; SAFETY</small>
-            <h3>Safeguards first</h3>
-            <p>
-              Privacy expectations, age-appropriate boundaries, and clear user control are treated as foundational requirements, not add-ons.
-            </p>
-          </article>
-          <article data-reveal>
-            <span className="cap-icon">
-              <Spark size={27} />
-            </span>
-            <small>02 / CULTURE &amp; INCLUSION</small>
-            <h3>Rooted &amp; welcoming</h3>
-            <p>
-              Shaped by Indian cultural warmth while remaining accessible across languages, comfort levels, and generations worldwide.
-            </p>
-          </article>
-          <article data-reveal>
-            <span className="cap-icon">
-              <Heart size={27} />
-            </span>
-            <small>03 / HUMAN RELATIONSHIPS</small>
-            <h3>Bridge, not substitute</h3>
-            <p>
-              Technology designed to encourage conversations with family, caregivers, and peers — never to isolate or manipulate.
-            </p>
-          </article>
-          <article data-reveal>
-            <span className="cap-icon">
-              <Wave size={27} />
-            </span>
-            <small>04 / EVIDENCE &amp; ACCOUNTABILITY</small>
-            <h3>Verified claims</h3>
-            <p>
-              Intended outcomes are tested through user research, feedback, and validation, with transparent communication at every release.
-            </p>
-          </article>
         </div>
       </section>
 
-      <section className="technology-steps">
+      {/* Slide 10: RESPONSIBLE INNOVATION — Trust is built into the design philosophy */}
+      <section className="section deck-cream-band deck-border-top">
         <div className="wrap">
-          <div className="center-heading">
-            <Eyebrow light>02 / THE PLAYNEX PROCESS</Eyebrow>
+          <div className="deck-slide-head" data-reveal>
+            <Eyebrow>RESPONSIBLE INNOVATION</Eyebrow>
+            <span className="deck-amber-rule" aria-hidden="true" />
             <h2>
-              The product is the medium;
-              <br />
-              <em>the experience is the purpose</em>
+              Trust is built into <em>the design philosophy</em>
             </h2>
+            <p className="deck-lead">
+              Technology should support people while respecting their choices, privacy and relationships
+            </p>
           </div>
-          <div className="step-list">
-            <div data-reveal>
-              <span>01</span>
-              <div>
-                <h3>Listen &amp; Understand</h3>
-                <p>
-                  Listen to families, learners, caregivers, and individuals to ground every concept in real daily needs.
-                </p>
-              </div>
-              <strong>UNDERSTAND</strong>
-            </div>
-            <div data-reveal>
-              <span>02</span>
-              <div>
-                <h3>Create Intuitive Interactions</h3>
-                <p>
-                  Design inclusive voice-led conversations, tactile plush forms, and culturally resonant storytelling.
-                </p>
-              </div>
-              <strong>CREATE</strong>
-            </div>
-            <div data-reveal>
-              <span>03</span>
-              <div>
-                <h3>Prototype &amp; Validate</h3>
-                <p>
-                  Observe usability in real environments, gather honest feedback, and refine with safety and accessibility.
-                </p>
-              </div>
-              <strong>VALIDATE</strong>
-            </div>
-            <div data-reveal>
-              <span>04</span>
-              <div>
-                <h3>Share Transparently</h3>
-                <p>
-                  Publish clear product guidance, age suitability, and verified documentation before any device reaches homes.
-                </p>
-              </div>
-              <strong>ACCOUNTABILITY</strong>
-            </div>
+
+          <div className="deck-pillars-grid">
+            <article className="deck-pillar-card bar-teal" data-reveal>
+              <h3>Privacy &amp; safety</h3>
+              <p>
+                Design with appropriate safeguards, privacy-conscious interactions and safe materials in mind.
+              </p>
+            </article>
+
+            <article className="deck-pillar-card bar-gold" data-reveal>
+              <h3>Culture &amp; inclusion</h3>
+              <p>
+                Create experiences that respect different languages, cultural contexts and life stages.
+              </p>
+            </article>
+
+            <article className="deck-pillar-card bar-blue" data-reveal>
+              <h3>Human relationships</h3>
+              <p>
+                Encourage real-world engagement and keep human support central.
+              </p>
+            </article>
+
+            <article className="deck-pillar-card bar-coral" data-reveal>
+              <h3>Evidence &amp; accountability</h3>
+              <p>
+                Use iterative testing and feedback to refine accessibility, safety and usefulness.
+              </p>
+            </article>
           </div>
         </div>
       </section>
@@ -170,7 +152,7 @@ export default function Technology() {
       <section className="section wrap">
         <div className="section-split">
           <div>
-            <Eyebrow>03 / TRUST &amp; SAFETY</Eyebrow>
+            <Eyebrow>TRUST &amp; TRANSPARENCY</Eyebrow>
             <h2>
               Thoughtful also means
               <br />

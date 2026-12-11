@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import CompanionVisual from '@/components/CompanionVisual';
 import DemoPlayground from '@/components/DemoPlayground';
-import { Arrow, ArrowUp, Spark, Heart, Wave, Shield } from '@/components/Icons';
+import { Arrow, Spark, Heart, Wave, Shield } from '@/components/Icons';
 import { Eyebrow, LinkButton, Marquee, BottomCTA } from '@/components/Shared';
 import HomeReviewsSlider from '@/components/HomeReviewsSlider';
 import type { ProductReview } from '@/app/api/reviews/route';
@@ -156,7 +156,7 @@ export default async function Home() {
         <div className="spotlight-layout wrap">
           <div className="spotlight-image" data-reveal>
             <div className="spotlight-soft">
-              <CompanionVisual variant="peach" small cards={false} />
+              <CompanionVisual variant="peach" small cards={false} mascot />
             </div>
             <span className="spotlight-tag">DESIGNED AROUND THE HUMAN EXPERIENCE</span>
           </div>
@@ -208,52 +208,6 @@ export default async function Home() {
       <Marquee />
       <Perspectives section={perspectives} />
       <HomeReviewsSlider initialReviews={reviews} />
-
-      <section className="concept-section section wrap">
-        <div className="section-split" data-reveal>
-          <div>
-            <Eyebrow>04 / WHAT WE CREATE</Eyebrow>
-            <h2>Crafted by PlayNex<br /><em>Designed for curiosity</em></h2>
-          </div>
-          <div>
-            <p className="section-explainer">
-              Explore our store for official PlayNex items designed for human connection, conversation, and emotional warmth.
-            </p>
-            <Link href="/shop" className="text-button">
-              Explore PlayNex shop <Arrow size={18} />
-            </Link>
-          </div>
-        </div>
-        <div className="concept-cards">
-          <Link href="/shop" className="concept-card concept-blue" data-reveal>
-            <div className="concept-number">01 / PLAYNEX ORIGINALS<ArrowUp size={17} /></div>
-            <div className="concept-art"><CompanionVisual variant="blue" small cards={false} /></div>
-            <div className="concept-title">
-              <span>OFFICIAL STORE</span>
-              <h3>PlayNex Items</h3>
-              <p>Official creations and tactile experiences designed for human connection.</p>
-            </div>
-          </Link>
-          <Link href="/technology" className="concept-card concept-mint" data-reveal>
-            <div className="concept-number">02 / TECHNOLOGY<ArrowUp size={17} /></div>
-            <div className="concept-art"><CompanionVisual variant="mint" small cards={false} /></div>
-            <div className="concept-title">
-              <span>INNOVATION</span>
-              <h3>Thoughtful Tech</h3>
-              <p>Screen-free voice intelligence and child-safe conversational architecture.</p>
-            </div>
-          </Link>
-          <Link href="/experience" className="concept-card concept-peach" data-reveal>
-            <div className="concept-number">03 / CONVERSATION<ArrowUp size={17} /></div>
-            <div className="concept-art"><CompanionVisual variant="peach" small cards={false} /></div>
-            <div className="concept-title">
-              <span>INTERACTIVE</span>
-              <h3>Experience</h3>
-              <p>Explore what a thoughtful, conversation-first exchange feels like.</p>
-            </div>
-          </Link>
-        </div>
-      </section>
 
       <HomeFeeling />
 
