@@ -1,18 +1,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type {Metadata} from 'next';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import CompanionVisual from '@/components/CompanionVisual';
 import DemoPlayground from '@/components/DemoPlayground';
-import {Arrow, ArrowUp, Spark, Heart, Wave, Shield} from '@/components/Icons';
-import {Eyebrow, LinkButton, Marquee, BottomCTA} from '@/components/Shared';
+import { Arrow, ArrowUp, Spark, Heart, Wave, Shield } from '@/components/Icons';
+import { Eyebrow, LinkButton, Marquee, BottomCTA } from '@/components/Shared';
 import HomeReviewsSlider from '@/components/HomeReviewsSlider';
-import type {ProductReview} from '@/app/api/reviews/route';
-import {HomeFeeling} from '@/components/HomeImmersive';
-import {HomeLetter, HomeVision} from '@/components/HomeSections';
+import type { ProductReview } from '@/app/api/reviews/route';
+import { HomeFeeling } from '@/components/HomeImmersive';
+import { HomeLetter, HomeVision } from '@/components/HomeSections';
 import Perspectives from '@/components/Perspectives';
-import {getPerspectives} from '@/lib/perspectives';
+import { getPerspectives } from '@/lib/perspectives';
 import StoryMotion from '@/components/StoryMotion';
 
 function getHomeReviews(): ProductReview[] {
@@ -28,7 +28,7 @@ function getHomeReviews(): ProductReview[] {
   return [];
 }
 
-export const metadata: Metadata = {alternates: {canonical: '/'}};
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export default async function Home() {
   const perspectives = await getPerspectives();
