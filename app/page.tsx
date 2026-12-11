@@ -76,7 +76,7 @@ export default async function Home() {
               </div>
             </div>
             <div className="hero-art">
-              <CompanionVisual />
+              <CompanionVisual mascot />
               <div className="art-caption">VISUAL EXPLORATION / PLAYNEX TECHNOLOGIES</div>
             </div>
           </div>

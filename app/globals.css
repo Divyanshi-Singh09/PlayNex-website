@@ -5494,3 +5494,105 @@ div[data-nextjs-toast-wrapper],
     top: 60px;
   }
 }
+
+/* Homepage hero mascot replacement (scoped strictly to .hero-art) */
+@keyframes heroMascotFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-11px);
+  }
+}
+
+.hero-art .visual-warm-halo {
+  position: absolute;
+  width: 68%;
+  aspect-ratio: 1.15;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 212, 148, 0.2) 0%,
+    rgba(116, 216, 247, 0.12) 48%,
+    transparent 74%
+  );
+  filter: blur(14px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-art .visual-ground {
+  width: 66%;
+  height: 10%;
+  bottom: 10%;
+  left: 17%;
+  z-index: 2;
+}
+
+.hero-art .hero-mascot-figure {
+  position: relative;
+  z-index: 4;
+  width: min(88%, 510px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: heroMascotFloat 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-art .hero-mascot-img {
+  width: 100%;
+  height: auto;
+  max-height: 410px;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 38px rgba(4, 18, 40, 0.36));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero-art .float-glass {
+  background: linear-gradient(124deg, rgba(16, 48, 88, 0.56), rgba(34, 86, 146, 0.34));
+  border-color: rgba(220, 244, 255, 0.38);
+}
+
+.hero-art .float-top {
+  top: 6%;
+  right: 22px;
+}
+
+.hero-art .float-bottom {
+  bottom: 7%;
+  left: -12px;
+}
+
+@media (max-width: 960px) {
+  .hero-art .hero-mascot-img {
+    max-height: 320px;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-art .hero-mascot-figure {
+    width: min(92%, 340px);
+  }
+
+  .hero-art .hero-mascot-img {
+    max-height: 245px;
+  }
+
+  .hero-art .float-top {
+    top: 4%;
+    right: 6px;
+  }
+
+  .hero-art .float-bottom {
+    bottom: 6%;
+    left: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art .hero-mascot-figure {
+    animation: none !important;
+  }
+}
