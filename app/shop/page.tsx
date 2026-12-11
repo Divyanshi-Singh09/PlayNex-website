@@ -43,7 +43,7 @@ export default async function Shop() {
           </div>
           <div className="store-hero-visual">
             <div className="store-float-note float-a">✳ Made for connection</div>
-            <CompanionVisual variant="blue" mascot="duo" cards={false} />
+            <CompanionVisual variant="blue" small cards={false} />
             <div className="store-float-note float-b">♡ PlayNex Original</div>
           </div>
         </div>

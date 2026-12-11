@@ -3,7 +3,7 @@ import {useState} from 'react';
 
 
 const feelingSamples=[
- {symbol:'✳',title:"I'm curious",description:'Take me somewhere unexpected',prompt:'“What if a storybook could sing back to us?”',response:'“Then every page could open with a melody—and you could choose where the next verse goes. Shall we begin?”'},
+ {symbol:'✳',title:"I'm curious",description:'Take me somewhere unexpected',prompt:'“What if clouds had their own stories?”',response:'“Then every rainy day could begin a whole new chapter. What would your cloud be called?”'},
  {symbol:'☾',title:'I need a moment',description:'Something gentler today',prompt:'“Today has been a lot.”',response:'“Would you rather tell me about one good moment, or imagine somewhere peaceful for a little while?”'},
  {symbol:'♡',title:"Let's connect",description:'A little conversation',prompt:'“Want to make up a story with me?”',response:'“Of course! You choose the setting, and I’ll bring the next idea. A forest, a city, or somewhere in the stars?”'},
 ];
