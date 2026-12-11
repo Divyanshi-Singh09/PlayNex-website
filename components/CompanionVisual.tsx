@@ -19,19 +19,19 @@ const MASCOT_ASSETS: Record<
     src: '/images/mascots-duo.png',
     width: 756,
     height: 533,
-    alt: 'PlayNex companion mascots — a cheerful young storyteller playing a tanpura and a wise bespectacled owl holding a storybook.'
+    alt: 'Naru and Bodhi, original PlayNex companion mascots — Naru the curious storyteller playing a tanpura and Bodhi the wise owl holding a book.'
   },
   sage: {
     src: '/images/mascot-sage.png',
     width: 370,
     height: 533,
-    alt: 'PlayNex storyteller mascot — a joyful young companion playing a tanpura with a golden leaf emblem.'
+    alt: 'Naru — PlayNex curious storyteller mascot playing a tanpura with a golden leaf emblem.'
   },
   owl: {
     src: '/images/mascot-owl.png',
     width: 352,
     height: 419,
-    alt: 'PlayNex wise owl mascot — a friendly owl wearing teal glasses and a scarf while holding a storybook.'
+    alt: 'Bodhi — PlayNex wise owl mascot wearing teal glasses and holding a storybook.'
   }
 };
 
@@ -83,8 +83,8 @@ export default function CompanionVisual({
               <Spark size={17} />
             </div>
             <span>
-              <strong>Story &amp; Song</strong>
-              <small>Playful, voice-led imagination</small>
+              <strong>Naru · Curious Storyteller</strong>
+              <small>Curiosity, song &amp; discovery in play</small>
             </span>
           </div>
           <div className="float-glass float-bottom">
@@ -92,8 +92,8 @@ export default function CompanionVisual({
               <Wave size={19} />
             </div>
             <span>
-              <strong>Curiosity &amp; Wisdom</strong>
-              <small>Thoughtful answers at every age</small>
+              <strong>Bodhi · Wise Friend</strong>
+              <small>Reflection, imagination &amp; kindness</small>
             </span>
           </div>
         </>

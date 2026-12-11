@@ -76,7 +76,7 @@ export function HomeLetter() {
                 src="/images/mascot-owl.png"
                 width={352}
                 height={419}
-                alt="PlayNex wise owl mascot"
+                alt="Bodhi, PlayNex wise friend mascot"
                 className="moment-mascot-img"
               />
             </div>
@@ -100,7 +100,7 @@ export function HomeLetter() {
                 src="/images/mascot-sage.png"
                 width={370}
                 height={533}
-                alt="PlayNex storyteller mascot"
+                alt="Naru, PlayNex curious storyteller mascot"
                 className="moment-mascot-img"
               />
             </div>

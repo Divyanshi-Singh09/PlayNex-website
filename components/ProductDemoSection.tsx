@@ -20,9 +20,9 @@ const DEMO_SCENARIOS: DemoScenario[] = [
     icon: '🌙',
     category: 'Bedtime Routine',
     title: 'Soothing Bedtime Story',
-    userPrompt: 'Can you tell me a bedtime story about the wise little owl?',
+    userPrompt: 'Bodhi, can you tell me a bedtime story with Naru?',
     companionReply:
-      'Once upon a twilight grove, a wise little owl tucked his storybook under one soft wing and listened to the gentle hum of a golden tanpura drifting through the pines. As the stars blinked awake above, every leaf whispered goodnight.',
+      'Once upon a twilight grove, Bodhi tucked his storybook under one soft wing while Naru hummed a gentle melody on his golden tanpura. As the stars blinked awake above the pines, every leaf whispered goodnight.',
     voiceNote: 'Calm, gentle pacing to help children relax and fall asleep naturally.'
   },
   {
@@ -194,7 +194,7 @@ export default function ProductDemoSection({
                   src="/images/mascots-duo.png"
                   width={54}
                   height={38}
-                  alt="PlayNex Mascots"
+                  alt="Naru and Bodhi — PlayNex Mascots"
                   className="demo-avatar-glow-img"
                 />
               </span>

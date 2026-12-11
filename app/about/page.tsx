@@ -1,4 +1,199 @@
 import StoryMotion from '@/components/StoryMotion';
-import type{Metadata}from 'next';import Link from 'next/link';import Image from 'next/image';import{Eyebrow,BottomCTA}from '@/components/Shared';import {Arrow}from '@/components/Icons';
-export const metadata:Metadata={alternates:{canonical:'/about'},title:'About PlayNex Interactive Technologies',description:'Meet PlayNex. We explore thoughtfully designed interactive companions that bring empathy, imagination and human connection into everyday life.'};
-export default function About(){return <main id="main"><StoryMotion/><section className="about-hero" data-gsap="rise"><div className="wrap about-hero-grid"><div><Eyebrow light>HELLO, WE'RE PLAYNEX</Eyebrow><h1>Making room for<br/><em>more human moments</em></h1><p>We believe the most exciting thing about technology isn't technology at all. It's what happens when it helps people feel more connected, curious and present.</p><Link href="/our-story" className="button button-white">Get to know us <Arrow size={18}/></Link></div><div className="about-emblem"><div className="about-emblem-ring"/><div className="about-emblem-glass"><Image src="/images/playnex-mark.png" width={240} height={240} alt="PlayNex connection emblem"/></div><span>HUMAN CONNECTION, AT THE CENTRE</span></div></div></section><section className="wrap section about-manifesto"><Eyebrow>01 / THE REASON WE EXIST</Eyebrow><p>"The future should feel <em>more connected</em>, not more complicated."</p><span>THE PLAYNEX POINT OF VIEW</span></section><section className="section about-three"><div className="wrap"><div className="section-split"><div><Eyebrow>02 / WHAT GUIDES US</Eyebrow><h2>Human, always<br/><em>Thoughtful, by design</em></h2></div><p className="section-explainer">We create room for conversations, curiosity, and a feeling of connection, bringing together an approachable form, responsive interaction, and responsible engineering.</p></div><div className="values-three"><article data-reveal><span>01</span><strong>Empathy</strong><p>Start with real people, real emotions and the little details that make us human.</p><b>♡</b></article><article data-reveal><span>02</span><strong>Imagination</strong><p>Make space to ask, explore, play and see ordinary things differently.</p><b>✳</b></article><article data-reveal><span>03</span><strong>Purpose</strong><p>Build technology around people, not the other way around.</p><b>◌</b></article></div></div></section><section className="wrap section about-dual"><div className="about-dual-panel"><Eyebrow>03 / WHAT WE'RE BUILDING</Eyebrow><h2>Not merely<br/>a device</h2><p>Our own interactive companions are designed around conversation and emotionally aware experiences. Explore the concepts and the work behind them.</p><Link href="/companions">Meet our companions ↗</Link><div className="about-panel-icon">✳</div></div><div className="about-dual-panel secondary"><Eyebrow>04 / HOW WE CONNECT</Eyebrow><h2>Designed for<br/>meaningful dialogue</h2><p>Our conversational AI engine is crafted with voice warmth, strict child safety, and multi-language fluency, making every interaction feel natural.</p><Link href="/technology">Explore our technology ↗</Link><div className="about-panel-icon">✺</div></div></section><section className="wrap section about-made"><span className="made-in-kicker">DESIGNED WITH INTENTION</span><h2>Dreaming globally<br/><em>Rooted in India</em></h2><p>PlayNex's vision is to build an internationally relevant brand, with technology and meaningful everyday companionship at its heart.</p><Link href="/technology" className="button button-blue">Explore our approach ↗</Link></section><BottomCTA title="Connection begins with a conversation" subtitle="Reach out about products, partnership opportunities or an idea worth sharing."/></main>}
+import type {Metadata} from 'next';
+import Link from 'next/link';
+import Image from 'next/image';
+import {Eyebrow, BottomCTA} from '@/components/Shared';
+import {Arrow} from '@/components/Icons';
+
+export const metadata: Metadata = {
+  alternates: {canonical: '/about'},
+  title: 'About PlayNex Interactive Technologies',
+  description:
+    'An Indian consumer technology company with a global ambition—founded by Shilpa Sharda and Dr. Shivangi Sharma to build meaningful companions across life stages.'
+};
+
+export default function About() {
+  return (
+    <main id="main">
+      <StoryMotion />
+      <section className="about-hero" data-gsap="rise">
+        <div className="wrap about-hero-grid">
+          <div>
+            <Eyebrow light>ABOUT PLAYNEX · DESIGNED IN INDIA</Eyebrow>
+            <h1>
+              Consumer tech with<br />
+              <em>a human purpose</em>
+            </h1>
+            <p>
+              PlayNex Interactive Technologies is an Indian consumer technology company with a global ambition—making technology a bridge to learning, curiosity, expression and connection, not a substitute for people.
+            </p>
+            <Link href="/our-story" className="button button-white">
+              Read our story &amp; impact <Arrow size={18} />
+            </Link>
+          </div>
+          <div className="about-emblem">
+            <div className="about-emblem-ring" />
+            <div className="about-emblem-glass">
+              <Image
+                src="/images/playnex-mark.png"
+                width={240}
+                height={240}
+                alt="PlayNex connection emblem"
+              />
+            </div>
+            <span>CURIOSITY · CONNECTION · CARE</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap section about-manifesto">
+        <Eyebrow>01 / THE REASON WE EXIST</Eyebrow>
+        <p>
+          &ldquo;The product is the medium; <em>the experience is the purpose.</em>&rdquo;
+        </p>
+        <span>OUR DESIGN IDEOLOGY</span>
+      </section>
+
+      <section className="section founders-section" id="founders">
+        <div className="wrap">
+          <div className="section-split" data-reveal>
+            <div>
+              <Eyebrow>02 / THE IDEOLOGY BEHIND PLAYNEX</Eyebrow>
+              <h2>
+                The visionaries<br />
+                <em>behind PlayNex</em>
+              </h2>
+            </div>
+            <p className="section-explainer">
+              Two founders. One belief: technology should strengthen human connection. Their founding purpose is to bring emotional intelligence, meaningful play and inclusive companionship into everyday life.
+            </p>
+          </div>
+
+          <div className="founders-purpose-banner" data-reveal>
+            <span>FOUNDING PURPOSE</span>
+            <p>
+              To bring emotional intelligence, meaningful play and inclusive companionship into everyday life—shaping a people-first consumer tech company rooted in India and built for a more connected world.
+            </p>
+          </div>
+
+          <div className="founders-grid">
+            <article className="founder-card founder-teal" data-reveal>
+              <div className="founder-monogram" aria-hidden="true">
+                SS
+              </div>
+              <div className="founder-meta">
+                <span className="founder-role-badge">FOUNDER &amp; DIRECTOR</span>
+                <h3>Shilpa Sharda</h3>
+                <p>
+                  Co-leading PlayNex&apos;s human-first vision—turning cultural storytelling, emotional warmth, and everyday curiosity into approachable companion experiences.
+                </p>
+              </div>
+            </article>
+
+            <article className="founder-card founder-amber" data-reveal>
+              <div className="founder-monogram" aria-hidden="true">
+                DS
+              </div>
+              <div className="founder-meta">
+                <span className="founder-role-badge">FOUNDER &amp; DIRECTOR</span>
+                <h3>Dr. Shivangi Sharma</h3>
+                <p>
+                  Co-shaping PlayNex&apos;s research-grounded approach—anchoring interactive companions in learning, accessibility, and lasting human wellbeing across life stages.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section about-three">
+        <div className="wrap">
+          <div className="section-split">
+            <div>
+              <Eyebrow>03 / WHAT GUIDES US</Eyebrow>
+              <h2>
+                Start with the person,<br />
+                <em>not the device</em>
+              </h2>
+            </div>
+            <p className="section-explainer">
+              A practical framework for turning genuine human needs into meaningful consumer technology across every chapter of life.
+            </p>
+          </div>
+          <div className="values-three">
+            <article data-reveal>
+              <span>01</span>
+              <strong>Understand</strong>
+              <p>
+                Listen to families, learners, caregivers and individuals to understand real needs, routines and barriers.
+              </p>
+              <b>♡</b>
+            </article>
+            <article data-reveal>
+              <span>02</span>
+              <strong>Create</strong>
+              <p>
+                Translate these needs into intuitive interactions, inclusive experiences and thoughtful physical forms.
+              </p>
+              <b>✳</b>
+            </article>
+            <article data-reveal>
+              <span>03</span>
+              <strong>Validate</strong>
+              <p>
+                Prototype, observe usability, gather feedback and refine with safety and accessibility in mind.
+              </p>
+              <b>◌</b>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap section about-dual">
+        <div className="about-dual-panel">
+          <Eyebrow>04 / CHARACTER EXPLORATION</Eyebrow>
+          <h2>
+            Naru &amp; Bodhi:<br />
+            a little more wonder
+          </h2>
+          <p>
+            From Naru the curious storyteller to Bodhi the wise friend, our original characters explore how playful personality sparks imagination and kindness across generations.
+          </p>
+          <Link href="/shop">Explore PlayNex items ↗</Link>
+          <div className="about-panel-icon">✳</div>
+        </div>
+        <div className="about-dual-panel secondary">
+          <Eyebrow>05 / RESPONSIBLE INNOVATION</Eyebrow>
+          <h2>
+            Trust built into<br />
+            our philosophy
+          </h2>
+          <p>
+            Technology should support people while respecting their choices, privacy and relationships—guided by safeguards, cultural inclusion, and evidence.
+          </p>
+          <Link href="/safety">Explore our trust principles ↗</Link>
+          <div className="about-panel-icon">✺</div>
+        </div>
+      </section>
+
+      <section className="wrap section about-made">
+        <span className="made-in-kicker">DESIGNED IN INDIA · GLOBAL IN VISION</span>
+        <h2>
+          Designed &amp; made in India<br />
+          <em>Built for the world</em>
+        </h2>
+        <p>
+          Our vision is to build a global consumer tech brand, designed and made in India, that helps people of all ages learn, connect and thrive.
+        </p>
+        <Link href="/technology" className="button button-blue">
+          Explore our approach ↗
+        </Link>
+      </section>
+
+      <BottomCTA
+        title="Connection begins with a conversation"
+        subtitle="Reach out about products, partnership opportunities or an idea worth sharing."
+      />
+    </main>
+  );
+}

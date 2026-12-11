@@ -77,7 +77,7 @@ export default async function Home() {
             </div>
             <div className="hero-art">
               <CompanionVisual mascot="duo" priority />
-              <div className="art-caption">PLAYNEX MASCOTS / STORYTELLER &amp; WISE OWL</div>
+              <div className="art-caption">PLAYNEX MASCOTS / NARU &amp; BODHI</div>
             </div>
           </div>
           <div className="hero-rail wrap">
@@ -158,7 +158,7 @@ export default async function Home() {
             <div className="spotlight-soft">
               <CompanionVisual variant="peach" mascot="duo" cards={false} />
             </div>
-            <span className="spotlight-tag">MEET THE PLAYNEX MASCOTS · STORYTELLER &amp; WISE OWL</span>
+            <span className="spotlight-tag">DESIGNED AROUND THE HUMAN EXPERIENCE</span>
           </div>
           <div className="spotlight-copy" data-reveal>
             <Eyebrow>02 / MORE THAN A PRODUCT</Eyebrow>

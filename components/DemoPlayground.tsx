@@ -109,7 +109,7 @@ export default function DemoPlayground({compact = false}: {compact?: boolean}) {
               src="/images/mascot-owl.png"
               width={40}
               height={48}
-              alt="PlayNex wise owl mascot"
+              alt="Bodhi — PlayNex wise friend mascot"
               className="demo-avatar-img"
             />
           </div>
