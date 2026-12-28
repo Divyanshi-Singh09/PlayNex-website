@@ -7166,7 +7166,8 @@ p {
   overflow: hidden;
   border-block: 1px solid #dceaf2;
   background: #f1f8fc;
-  padding: 19px 0
+  padding: 19px 0;
+  margin-top: 28px;
 }
 
 .home-kindness-track {

@@ -71,18 +71,12 @@ export default async function Home() {
                   <span className="play-circle">✳</span> Experience PlayNex
                 </Link>
               </div>
-              <div className="hero-micro">
-                <span className="micropoint" /> HUMAN AT HEART <span className="micro-rule" /> RESEARCH IN MIND
-              </div>
             </div>
             <div className="hero-art">
               <CompanionVisual mascot />
-              <div className="art-caption">VISUAL EXPLORATION / PLAYNEX TECHNOLOGIES</div>
             </div>
           </div>
           <div className="hero-rail wrap">
-            <span>01 / MORE HUMAN MOMENTS</span>
-            <div className="rail-line" />
             <span>CONNECT&nbsp; • &nbsp;INTERACT&nbsp; • &nbsp;THRIVE</span>
             <a href="#philosophy" aria-label="Scroll to philosophy" className="scroll-indicator">
               SCROLL TO EXPLORE ↓
@@ -90,12 +84,6 @@ export default async function Home() {
           </div>
         </div>
       </section>
-
-      <div className="welcome-divider wrap">
-        <p>THIS ISN’T ABOUT <s>MORE TECHNOLOGY</s></p>
-        <strong>It’s about more connection</strong>
-        <span>↘</span>
-      </div>
 
       <HomeLetter />
 
