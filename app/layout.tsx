@@ -5,9 +5,8 @@ import SiteFooter from '@/components/SiteFooter';
 import RevealEffects from '@/components/RevealEffects';
 import {CartProvider} from '@/components/CartProvider';
 import CartDrawer from '@/components/CartDrawer';
-import {AuthProvider} from '@/components/AuthProvider';
-import AuthModal from '@/components/AuthModal';
 import ScrollToTop from '@/components/ScrollToTop';
+import ChatWidget from '@/components/chatbot/ChatWidget';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 const published = process.env.NEXT_PUBLIC_SITE_READY === 'true';
@@ -40,15 +39,13 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
           Skip to content
         </a>
         <CartProvider>
-          <AuthProvider>
-            <SiteHeader />
-            <RevealEffects />
-            {children}
-            <SiteFooter />
-            <CartDrawer />
-            <AuthModal />
-            <ScrollToTop />
-          </AuthProvider>
+          <SiteHeader />
+          <RevealEffects />
+          {children}
+          <SiteFooter />
+          <CartDrawer />
+          <ScrollToTop />
+          <ChatWidget />
         </CartProvider>
       </body>
     </html>

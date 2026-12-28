@@ -3,252 +3,483 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Eyebrow, BottomCTA } from '@/components/Shared';
-import { Arrow, Shield, Spark, Heart } from '@/components/Icons';
+import { Arrow } from '@/components/Icons';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/about' },
   title: 'About PlayNex Interactive Technologies',
   description:
-    'Meet PlayNex Interactive Technologies. Designed in India with a global vision for human-first companions across life stages.',
+    'PlayNex Interactive is an AI-first consumer tech startup based in India. Meet our founders, vision, approach, companions, and Naru & Bodhi.',
 };
+
+const DESIGN_STEPS = [
+  {
+    num: '01',
+    title: 'Understand the human experience',
+    body: 'Begin with people, their needs, and the moments that matter.',
+  },
+  {
+    num: '02',
+    title: 'Design meaningful interactions',
+    body: 'Bring voice, language, and touch together to create intuitive, engaging, and natural experiences.',
+  },
+  {
+    num: '03',
+    title: 'Create. Test. Refine.',
+    body: 'Transform ideas into prototypes, validate the user experience, and refine every detail for manufacturing.',
+  },
+];
+
+const COMPANIONS = [
+  {
+    name: 'Peek-a-boo Panda',
+    desc: 'Press its foot to start a game of peek-a-boo.',
+    image: '/images/catalog/pnt1-1-peekaboo-panda.jpg',
+    tone: 'mint',
+  },
+  {
+    name: 'Musical Elephant',
+    desc: 'Its ears move to music as it plays peek-a-boo.',
+    image: '/images/catalog/pnt1-2-peekaboo-elephant.jpg',
+    tone: 'mint',
+  },
+  {
+    name: 'Bedtime Capybara',
+    desc: 'A soft light brightens and dims to gentle music.',
+    image: '/images/catalog/pnt2-breathing-capybara.jpg',
+    tone: 'cream',
+  },
+  {
+    name: 'Mantra Plush',
+    desc: 'Soft chants accompany a glowing Om symbol.',
+    image: '/images/catalog/pnt4-mantra-plush.jpg',
+    tone: 'cream',
+  },
+  {
+    name: 'Storytelling Owl',
+    desc: 'Spoken stories help listeners practise new words.',
+    image: '/images/catalog/pnt5-ai-storyteller.jpg',
+    tone: 'sky',
+  },
+  {
+    name: 'Dancing Robot',
+    desc: 'Choose a song and program a dance in the app.',
+    image: '/images/catalog/pnt3-dancing-robot.jpg',
+    tone: 'sky',
+  },
+  {
+    name: 'Interactive Pet',
+    desc: 'A touch wakes the cat for games and conversation.',
+    image: '/images/catalog/pnt6-ai-cat.jpg',
+    tone: 'blush',
+  },
+  {
+    name: 'Interactive Plush',
+    desc: 'A soft grey bunny wears a heart on its chest.',
+    image: '/images/catalog/pnt7-ai-plush.jpg',
+    tone: 'blush',
+  },
+];
+
+const LIFE_STAGES = [
+  {
+    stage: 'Childhood',
+    body: 'Children need encouragement to try again. A playful reply can turn a first attempt into a conversation.',
+    dot: 'gold',
+  },
+  {
+    stage: 'Teenage years',
+    body: 'Teenagers want to feel accepted. Practising a difficult conversation can help them find their own words.',
+    dot: 'mint',
+  },
+  {
+    stage: 'Adulthood',
+    body: 'After a demanding day, a familiar voice or a favourite song can offer a moment of calm.',
+    dot: 'coral',
+  },
+  {
+    stage: 'Later life',
+    body: 'Being heard matters. A question about a favourite place can bring back memories worth sharing with family.',
+    dot: 'sky',
+  },
+];
+
+const AI_FEATURES = [
+  {
+    title: 'Intelligent voice recognition',
+    body: 'AI speech processing recognises spoken words so people can talk to their companion naturally.',
+  },
+  {
+    title: 'Conversational AI',
+    body: 'Each character has a distinct personality that shapes its voice and the way it responds.',
+  },
+  {
+    title: 'Child safety',
+    body: 'Content filters help keep conversations appropriate for children.',
+  },
+  {
+    title: 'Secure cloud connectivity',
+    body: 'Integrated hardware and software connect each companion securely to cloud services.',
+  },
+  {
+    title: 'Mobile and web access',
+    body: 'The mobile app and interactive web platform encourage curiosity, creativity and exploration through conversation.',
+  },
+];
+
+const DISCLAIMERS = [
+  {
+    title: 'Using a companion',
+    body: 'Features and age recommendations vary by product. Follow the guidance for your companion, including any instructions for adult supervision.',
+  },
+  {
+    title: 'AI and emotional intelligence',
+    body: 'Voice-enabled companions use conversational AI to respond to speech. A character can sound caring, but it does not feel emotions. AI can make mistakes, so check important information.',
+  },
+  {
+    title: 'Human care and guidance',
+    body: 'A PlayNex companion is an interactive device. It cannot take the place of a parent, caregiver, teacher, counsellor, psychologist or therapist.',
+  },
+];
 
 export default function About() {
   return (
-    <main id="main">
+    <main id="main" className="ab-page">
       <StoryMotion />
 
-      {/* Slide 1: Cover — Building a human-first consumer tech brand */}
-      <section className="about-hero" data-gsap="rise">
-        <div className="wrap about-hero-grid">
-          <div>
-            <Eyebrow light>DESIGNED IN INDIA · GLOBAL IN VISION</Eyebrow>
+      {/* Page 1: Cover — Connection with feeling */}
+      <section className="ab-hero" data-gsap="rise">
+        <div className="wrap ab-hero-grid">
+          <div className="ab-hero-copy">
+            <span className="ab-amber-bar" aria-hidden="true" />
+            <Eyebrow light>INTERACTIVE COMPANIONS FOR ALL AGES</Eyebrow>
             <h1>
-              Building a human-first
+              Connection
               <br />
-              <em>consumer tech brand</em>
+              <span className="ab-mint">with</span>{' '}
+              <span className="ab-gold">feeling</span>
             </h1>
+            <p className="ab-hero-tagline">
+              Emotional intelligence. A new way of life.
+            </p>
+            <div className="ab-hero-pill">Connect · Interact · Thrive</div>
+            <div className="ab-hero-actions">
+              <Link href="/experience#directions" className="button button-white">
+                Explore companions <Arrow size={17} />
+              </Link>
+              <a href="#founders" className="text-button light-text">
+                Meet our founders <Arrow size={16} />
+              </a>
+            </div>
+          </div>
+
+          <div className="ab-hero-visual">
+            <span className="ab-orbit ab-orbit-1" aria-hidden="true" />
+            <span className="ab-orbit ab-orbit-2" aria-hidden="true" />
+            <span className="ab-orbit ab-orbit-3" aria-hidden="true" />
+            <span className="ab-dot ab-dot-gold" aria-hidden="true" />
+            <span className="ab-dot ab-dot-gold-sm" aria-hidden="true" />
+            <span className="ab-dot ab-dot-mint" aria-hidden="true" />
+            <span className="ab-dot ab-dot-coral" aria-hidden="true" />
+            <div className="ab-hero-medallion">
+              <Image
+                src="/images/mascots-duo.png"
+                width={756}
+                height={533}
+                priority
+                alt="Naru and Bodhi — PlayNex interactive companions"
+                className="ab-hero-mascot-img"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Page 2: Company Profile & Founders */}
+      <section id="founders" className="ab-profile-section">
+        <div className="wrap ab-profile-top" data-reveal>
+          <div className="ab-profile-header">
+            <Eyebrow>COMPANY PROFILE</Eyebrow>
+            <h2>About PlayNex</h2>
+          </div>
+
+          <div className="ab-profile-copy">
+            <p className="ab-profile-lead">
+              PlayNex Interactive is an AI-first consumer tech startup based in India.
+            </p>
             <p>
-              Meaningful technology for learning, companionship and human connection.
+              Our team brings together conversational AI, voice technology and design. We study how people of different ages speak, listen and respond to one another.
             </p>
-            <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 10 }}>
-              <Link href="/our-story" className="button button-white">
-                Explore our story <Arrow size={18} />
-              </Link>
-              <Link href="/experience" className="text-button light-text">
-                See experience directions <Arrow size={17} />
-              </Link>
-            </div>
-          </div>
-          <div className="deck-orbit-panel">
-            <div className="deck-orbit-ring r-outer" />
-            <div className="deck-orbit-ring r-mid" />
-            <div className="deck-orbit-ring r-inner" />
-            <span className="deck-orbit-dot d-gold" aria-hidden="true" />
-            <span className="deck-orbit-dot d-mint" aria-hidden="true" />
-            <span className="deck-orbit-dot d-coral" aria-hidden="true" />
-            <div className="deck-orbit-copy">
-              <strong>Technology that brings us closer</strong>
-            </div>
-            <span className="deck-orbit-pillars">CURIOSITY · CONNECTION · CARE</span>
-          </div>
-        </div>
-      </section>
 
-      {/* Slide 2: ABOUT PLAYNEX — Consumer tech with a human purpose */}
-      <section className="section deck-cream-band">
-        <div className="wrap">
-          <div className="deck-slide-head" data-reveal>
-            <Eyebrow>ABOUT PLAYNEX</Eyebrow>
-            <span className="deck-amber-rule" aria-hidden="true" />
-            <h2>
-              Consumer tech with a <em>human purpose</em>
-            </h2>
-            <p className="deck-lead">An Indian consumer technology company with a global ambition</p>
-          </div>
-
-          <div className="deck-purpose-grid">
-            <article className="deck-story-card" data-reveal>
-              <span className="deck-kicker">OUR STORY &amp; OBJECTIVE</span>
-              <h3>
-                PlayNex Interactive Technologies is building intelligent, interactive companions for people across life stages.
-              </h3>
-              <span className="deck-amber-rule" aria-hidden="true" />
+            <div className="ab-founders-intro">
+              <h3>Our founders</h3>
               <p>
-                Inspired by the need for more meaningful everyday interaction, we aim to make technology a bridge to learning, curiosity, expression and connection—not a substitute for people.
+                Shilpa Sharda and Dr. Shivangi Sharma founded PlayNex to bring learning and companionship to people of all ages.
               </p>
-            </article>
-
-            <div className="deck-vision-stack">
-              <article className="deck-vision-card" data-reveal>
-                <span className="deck-kicker light">OUR VISION</span>
-                <p>
-                  Build a global consumer tech brand, designed and made in India, that helps people of all ages learn, connect and thrive.
-                </p>
-              </article>
-              <article className="deck-mission-card" data-reveal>
-                <span className="deck-kicker">OUR MISSION</span>
-                <p>
-                  Create thoughtful, accessible companions that make play, learning and everyday interaction more joyful and meaningful.
-                </p>
-              </article>
             </div>
           </div>
         </div>
-      </section>
 
-      {/* Slide 3: THE IDEOLOGY BEHIND PLAYNEX — The visionaries behind PlayNex */}
-      <section className="section deck-cream-band deck-border-top">
-        <div className="wrap">
-          <div className="deck-slide-head" data-reveal>
-            <Eyebrow>THE IDEOLOGY BEHIND PLAYNEX</Eyebrow>
-            <span className="deck-amber-rule" aria-hidden="true" />
-            <h2>
-              The visionaries behind <em>PlayNex</em>
-            </h2>
-            <p className="deck-lead">
-              Two founders. One belief: technology should strengthen human connection.
-            </p>
-          </div>
-
-          <div className="founders-purpose-banner" data-reveal>
-            <strong>
-              The founding purpose is to bring emotional intelligence, meaningful play and inclusive companionship into everyday life.
-            </strong>
-          </div>
-
-          <div className="founders-grid">
-            <article className="founder-card card-teal" data-reveal>
-              <div className="founder-avatar-ring teal">
+        <div className="ab-founders-wave-band">
+          <div className="wrap ab-founders-grid">
+            <article className="ab-founder-card" data-reveal>
+              <div className="ab-founder-ring ring-mint">
                 <Image
                   src="/images/founder-shilpa.png"
-                  width={128}
-                  height={128}
-                  alt="Shilpa Sharda portrait"
+                  width={180}
+                  height={180}
+                  alt="Shilpa Sharda, Founding Director at PlayNex"
                 />
               </div>
-              <div>
-                <h3>Shilpa Sharda</h3>
-                <span>Founder &amp; Director</span>
-              </div>
+              <h3>Shilpa Sharda</h3>
+              <span className="ab-role-mint">Founding Director</span>
             </article>
 
-            <article className="founder-card card-gold" data-reveal>
-              <div className="founder-avatar-ring gold">
+            <article className="ab-founder-card" data-reveal>
+              <div className="ab-founder-ring ring-gold">
                 <Image
                   src="/images/founder-shivangi.png"
-                  width={128}
-                  height={128}
-                  alt="Dr. Shivangi Sharma portrait"
+                  width={180}
+                  height={180}
+                  alt="Dr. Shivangi Sharma, Founding Director at PlayNex"
                 />
               </div>
-              <div>
-                <h3>Dr. Shivangi Sharma</h3>
-                <span>Founder &amp; Director</span>
-              </div>
+              <h3>Dr. Shivangi Sharma</h3>
+              <span className="ab-role-gold">Founding Director</span>
             </article>
           </div>
-
-          <p className="deck-closing-line">
-            Together, they are shaping a people-first consumer tech company rooted in India and built for a more connected world.
-          </p>
         </div>
       </section>
 
-      {/* Slide 5: OUR DESIGN IDEOLOGY — Start with the person, not the device */}
-      <section className="section deck-cream-band deck-border-top">
+      {/* Page 3: Vision & Mission */}
+      <section className="ab-vm-section">
+        <div className="ab-vm-grid">
+          <article className="ab-vm-card ab-vm-vision" data-reveal>
+            <span className="ab-vm-ring" aria-hidden="true" />
+            <span className="ab-vm-ring r2" aria-hidden="true" />
+            <span className="ab-kicker gold">OUR VISION</span>
+            <p>
+              Build a global brand, designed and made in India, that helps people learn, connect, and thrive.
+            </p>
+          </article>
+
+          <article className="ab-vm-card ab-vm-mission" data-reveal>
+            <span className="ab-kicker teal">OUR MISSION</span>
+            <p>
+              To inspire curiosity, foster meaningful learning, and bring emotionally intelligent companionship into everyday life.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      {/* Page 4: Our Approach — How we design */}
+      <section className="ab-approach-section">
+        <div className="wrap ab-approach-top" data-reveal>
+          <div className="ab-section-head">
+            <Eyebrow>OUR APPROACH</Eyebrow>
+            <h2>How we design</h2>
+          </div>
+
+          <div className="ab-mascot-quote">
+            <div className="ab-avatar-ring ring-teal">
+              <Image
+                src="/images/avatar-bodhi.png"
+                width={76}
+                height={76}
+                alt="Bodhi the wise owl"
+              />
+            </div>
+            <div>
+              <span className="ab-quote-speaker">BODHI</span>
+              <p>When would you like a reply, and when would you prefer a moment of quiet?</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="ab-approach-mint">
+          <div className="wrap ab-steps-grid">
+            {DESIGN_STEPS.map((step) => (
+              <article className="ab-step-card" key={step.num} data-reveal>
+                <span className="ab-step-num">{step.num}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Page 5: Product Prototypes — Your companions */}
+      <section className="section ab-companions-section">
         <div className="wrap">
-          <div className="deck-slide-head" data-reveal>
-            <Eyebrow>OUR DESIGN IDEOLOGY</Eyebrow>
-            <span className="deck-amber-rule" aria-hidden="true" />
+          <div className="ab-section-head ab-center-head" data-reveal>
+            <Eyebrow>PRODUCT PROTOTYPES</Eyebrow>
+            <h2>Your companions</h2>
+          </div>
+
+          <div className="ab-companions-grid">
+            {COMPANIONS.map((item) => (
+              <article className={`ab-companion-card tone-${item.tone}`} key={item.name} data-reveal>
+                <div className="ab-companion-thumb">
+                  <Image
+                    src={item.image}
+                    width={160}
+                    height={160}
+                    alt={item.name}
+                  />
+                </div>
+                <div>
+                  <h3>{item.name}</h3>
+                  <p>{item.desc}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="ab-inline-cta" data-reveal>
+            <Link href="/experience#directions" className="button button-blue">
+              Explore all companions <Arrow size={17} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Page 6: Who We Design For — Companionship at every stage of life */}
+      <section className="section ab-stages-section">
+        <div className="wrap ab-stages-wrap">
+          <div className="ab-section-head" data-reveal>
+            <Eyebrow light>WHO WE DESIGN FOR</Eyebrow>
             <h2>
-              Start with the person, <em>not the device</em>
+              Companionship at
+              <br />
+              <span className="ab-mint">every stage of life</span>
             </h2>
-            <p className="deck-lead">
-              A practical framework for turning genuine human needs into meaningful consumer technology
+          </div>
+
+          <div className="ab-timeline">
+            {LIFE_STAGES.map((item) => (
+              <article className="ab-timeline-item" key={item.stage} data-reveal>
+                <span className={`ab-timeline-dot dot-${item.dot}`} aria-hidden="true" />
+                <div>
+                  <h3>{item.stage}</h3>
+                  <p>{item.body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="ab-mascot-quote is-dark" data-reveal>
+            <div className="ab-avatar-ring ring-gold">
+              <Image
+                src="/images/avatar-naru.png"
+                width={76}
+                height={76}
+                alt="Naru"
+              />
+            </div>
+            <div>
+              <span className="ab-quote-speaker gold">NARU</span>
+              <p>Would you like to practise what you want to say?</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Page 7: About the Technology — PlayNex AI smart products */}
+      <section className="ab-tech-section">
+        <div className="wrap ab-tech-top" data-reveal>
+          <div className="ab-section-head">
+            <Eyebrow>ABOUT THE TECHNOLOGY</Eyebrow>
+            <h2>PlayNex AI smart products</h2>
+          </div>
+          <Link href="/technology" className="text-button">
+            Explore the technology <Arrow size={16} />
+          </Link>
+        </div>
+
+        <div className="ab-tech-mint">
+          <div className="wrap ab-tech-grid">
+            {AI_FEATURES.map((feat) => (
+              <article className="ab-tech-item" key={feat.title} data-reveal>
+                <span className="ab-tech-bullet" aria-hidden="true" />
+                <div>
+                  <h3>{feat.title}</h3>
+                  <p>{feat.body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Page 8: Disclaimer — Product Purpose and Usage */}
+      <section className="section ab-disclaimer-section">
+        <div className="wrap">
+          <div className="ab-disclaimer-head" data-reveal>
+            <Eyebrow>DISCLAIMER</Eyebrow>
+            <h2>Product Purpose and Usage</h2>
+            <p>
+              PlayNex companions support learning, creativity, entertainment and everyday conversation across age groups.
             </p>
           </div>
 
-          <div className="deck-ideology-grid">
-            <article className="deck-ideology-card tone-teal" data-reveal>
-              <span className="ideology-num">01</span>
-              <span className="ideology-bar" aria-hidden="true" />
-              <h3>Understand</h3>
-              <p>
-                Listen to families, learners, caregivers and individuals to understand real needs, routines and barriers.
-              </p>
-            </article>
-
-            <article className="deck-ideology-card tone-amber" data-reveal>
-              <span className="ideology-num">02</span>
-              <span className="ideology-bar" aria-hidden="true" />
-              <h3>Create</h3>
-              <p>
-                Translate these needs into intuitive interactions, inclusive experiences and thoughtful physical forms.
-              </p>
-            </article>
-
-            <article className="deck-ideology-card tone-blue" data-reveal>
-              <span className="ideology-num">03</span>
-              <span className="ideology-bar" aria-hidden="true" />
-              <h3>Validate</h3>
-              <p>
-                Prototype, observe usability, gather feedback and refine with safety and accessibility in mind.
-              </p>
-            </article>
-          </div>
-
-          <p className="deck-closing-line">
-            The product is the medium; the experience is the purpose.
-          </p>
-        </div>
-      </section>
-
-      <section className="wrap section about-dual">
-        <div className="about-dual-panel">
-          <Eyebrow>PROTOTYPE &amp; CHARACTER WORLDS</Eyebrow>
-          <h2>
-            Little Krishna,
-            <br />
-            <em>Naru &amp; Bodhi</em>
-          </h2>
-          <p>
-            Explore how Indian cultural storytelling and original companions bring curiosity, reflection, and shared joy across generations.
-          </p>
-          <Link href="/our-story#krishna">See our story &amp; prototypes ↗</Link>
-          <div className="about-panel-icon">
-            <Spark size={26} />
-          </div>
-        </div>
-        <div className="about-dual-panel secondary">
-          <Eyebrow>RESPONSIBLE INNOVATION</Eyebrow>
-          <h2>
-            Trust is built into
-            <br />
-            <em>the design philosophy</em>
-          </h2>
-          <p>
-            Privacy &amp; safety, culture &amp; inclusion, real human relationships, and evidence &amp; accountability sit at the core of every decision.
-          </p>
-          <Link href="/safety">Explore our trust principles ↗</Link>
-          <div className="about-panel-icon">
-            <Shield size={26} />
+          <div className="ab-disclaimer-grid">
+            {DISCLAIMERS.map((d) => (
+              <article className="ab-disclaimer-card" key={d.title} data-reveal>
+                <h3>{d.title}</h3>
+                <p>{d.body}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="wrap section about-made">
-        <span className="made-in-kicker">DESIGNED IN INDIA · BUILT FOR THE WORLD</span>
-        <h2>
-          Helping people of all ages
-          <br />
-          <em>learn, connect and thrive</em>
-        </h2>
-        <p>
-          Every companion begins with empathy, warmth, and an unwavering respect for real human relationships.
-        </p>
-        <Link href="/experience" className="button button-blue">
-          <Heart size={18} /> Explore experiences
-        </Link>
+      {/* Page 9: Knowledge and Wisdom — Meet Naru & Bodhi */}
+      <section className="ab-duo-section">
+        <div className="wrap ab-duo-top" data-reveal>
+          <div className="ab-section-head ab-center-head">
+            <Eyebrow>KNOWLEDGE AND WISDOM</Eyebrow>
+            <h2>Meet Naru &amp; Bodhi</h2>
+          </div>
+
+          <div className="ab-duo-image-wrap">
+            <Image
+              src="/images/naru-bodhi-studio.webp"
+              width={1408}
+              height={792}
+              alt="Naru holding a tanpura and Bodhi the owl holding a book"
+              className="ab-duo-image"
+            />
+          </div>
+        </div>
+
+        <div className="ab-duo-dark">
+          <div className="wrap">
+            <div className="ab-duo-grid">
+              <article className="ab-duo-col" data-reveal>
+                <h3 className="ab-gold">Naru</h3>
+                <span className="ab-duo-role">Knowledge</span>
+                <p>
+                  Nervous about a presentation? Tell me your topic. We can check the facts and practise answers to likely questions.
+                </p>
+              </article>
+
+              <article className="ab-duo-col" data-reveal>
+                <h3 className="ab-mint">Bodhi</h3>
+                <span className="ab-duo-role">Wisdom</span>
+                <p>
+                  Now think about your audience. What do you want them to remember? We can choose an example they can relate to.
+                </p>
+              </article>
+            </div>
+
+            <div className="ab-duo-footer" data-reveal>
+              <p>Together, we help you decide what to do next.</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <BottomCTA

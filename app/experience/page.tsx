@@ -10,8 +10,121 @@ export const metadata: Metadata = {
   alternates: { canonical: '/experience' },
   title: 'The experience',
   description:
-    'Designing experiences, not just products: three directions across learning, imagination, and belonging.',
+    'Designing experiences, not just products: explore our lineup of interactive plushies, bedtime companions, AI pets, and programmable robots.',
 };
+
+type CatalogDirection = {
+  num: string;
+  code: string;
+  tone: 'blue' | 'amber' | 'teal';
+  category: string;
+  title: string;
+  summary: string;
+  points: string[];
+  image: string;
+  alt: string;
+};
+
+const CATALOG_DIRECTIONS: CatalogDirection[] = [
+  {
+    num: '01',
+    code: 'PNT1.1',
+    tone: 'blue',
+    category: 'INTERACTIVE PLAY',
+    title: 'Peek-a-Boo Panda',
+    summary: 'Talk-to-me peek-a-boo panda blending voice interaction, movement, and visual play in one companion.',
+    points: ['Voice interaction & lively motion', 'Peek-a-boo visual action', 'Easy foot-button play'],
+    image: '/images/catalog/pnt1-1-peekaboo-panda.jpg',
+    alt: 'HD studio concept of an interactive Peek-a-Boo Panda plush toy with foot-button play icon',
+  },
+  {
+    num: '02',
+    code: 'PNT2',
+    tone: 'amber',
+    category: 'BEDTIME CALM',
+    title: 'Breathing Capybara',
+    summary: 'A peaceful bedtime helper designed for warm hugging comfort and gentle sleep routines.',
+    points: ['Calming melodies & breathing light', 'Warm hugging capybara design', 'Dual-use with backpack straps'],
+    image: '/images/catalog/pnt2-breathing-capybara.jpg',
+    alt: 'HD studio concept of a peaceful breathing capybara bedtime plush with warm belly glow and backpack straps',
+  },
+  {
+    num: '03',
+    code: 'PNT1.2',
+    tone: 'teal',
+    category: 'SENSORY PLAY',
+    title: 'Peek-a-Boo Elephant',
+    summary: 'An engaging musical elephant toy crafted for toddlers to discover sound, touch, and motion.',
+    points: ['Interactive moving ears', 'Musical peek-a-boo play', 'Encourages sensory development'],
+    image: '/images/catalog/pnt1-2-peekaboo-elephant.jpg',
+    alt: 'HD studio concept of a soft blue-grey Peek-a-Boo Elephant plush with musical footpad',
+  },
+  {
+    num: '04',
+    code: 'PNT3',
+    tone: 'blue',
+    category: 'MUSIC & CODING',
+    title: 'Dancing Robot Toy',
+    summary: 'A fun Bluetooth speaker robot toy that dances to the beat and invites playful programming.',
+    points: ['Built-in Bluetooth speaker', 'Dances along to music', 'App-programmable movements'],
+    image: '/images/catalog/pnt3-dancing-robot.jpg',
+    alt: 'HD studio concept of a white and sky-blue dancing Bluetooth speaker robot toy',
+  },
+  {
+    num: '05',
+    code: 'PNT4',
+    tone: 'amber',
+    category: 'MINDFUL CALM',
+    title: 'Soothing Mantra Plush',
+    summary: 'Gentle colors, a peaceful expression, and glowing Om-inspired calm cues for relaxation and bedtime.',
+    points: ['Soothing mantra sound & rattles', 'Soft glowing light cues', 'Tactile comfort for toddlers'],
+    image: '/images/catalog/pnt4-mantra-plush.jpg',
+    alt: 'HD studio concept of a soothing ivory bedtime plush with a soft golden chest glow',
+  },
+  {
+    num: '06',
+    code: 'PNT5',
+    tone: 'teal',
+    category: 'AI LEARNING',
+    title: 'AI Storyteller & Learner',
+    summary: 'A language-learning and storytelling companion powered by interactive AI technologies.',
+    points: ['AI-assisted language practice', 'Interactive storytelling play', 'Screen-free voice guidance'],
+    image: '/images/catalog/pnt5-ai-storyteller.jpg',
+    alt: 'HD studio concept of a mint-and-cream AI language learning and storytelling plush companion',
+  },
+  {
+    num: '07',
+    code: 'PNT6',
+    tone: 'blue',
+    category: 'AI COMPANIONSHIP',
+    title: 'AI Pet (Cat / Dog)',
+    summary: 'Smart interactive pet designed for emotional companionship, learning support, and family bonding (15 × 15 × 25 cm).',
+    points: [
+      'Multi-language dialogue',
+      'Long-term memory',
+      'Voice cloning',
+      'Game interaction',
+      'Learning guidance',
+      'Storytelling',
+      'Parent chat summary',
+      'Emotional expression',
+      'Touch-activated wake-up',
+    ],
+    image: '/images/catalog/pnt6-ai-cat.jpg',
+    alt: 'HD studio concept of a smart cream-and-apricot AI pet cat companion with glowing eyes',
+  },
+  {
+    num: '08',
+    code: 'PNT7',
+    tone: 'amber',
+    category: 'AI PLUSH',
+    title: 'AI Plush Companion',
+    summary: 'Soft, huggable AI-enabled plush companion crafted for warm everyday conversation and comfort.',
+    points: ['Ultra-soft plush exterior', 'Smart conversational core', 'Everyday cozy companion'],
+    image: '/images/catalog/pnt7-ai-plush.jpg',
+    alt: 'HD studio concept of a velvety cream-and-sky-blue AI plush companion toy',
+  },
+];
 
 export default function Experience() {
   return (
@@ -25,12 +138,6 @@ export default function Experience() {
               <br />
               <em>not just products</em>
             </h1>
-            <p>
-              Three directions for a broader universe of interactive companions—without revealing unreleased designs.
-            </p>
-            <a href="#directions" className="button button-white">
-              Explore directions <Arrow size={18} />
-            </a>
           </div>
           <div className="experience-hero-art">
             <CompanionVisual variant="mint" />
@@ -38,52 +145,55 @@ export default function Experience() {
         </div>
       </section>
 
-      {/* Slide 6: PRODUCT EXPLORATION — Designing experiences, not just products */}
+      {/* Product Exploration Catalog Showcase */}
       <section className="section deck-cream-band" id="directions">
         <div className="wrap">
           <div className="deck-slide-head" data-reveal>
-            <Eyebrow>PRODUCT EXPLORATION</Eyebrow>
+            <Eyebrow>Explore our Super Intelligent Companions</Eyebrow>
             <span className="deck-amber-rule" aria-hidden="true" />
             <h2>
-              Three directions for a broader universe of <em>companions</em>
+              A broader universe of <em>companions</em>
             </h2>
             <p className="deck-lead">
-              Without revealing unreleased designs
+              Highlights from our interactive toy exploration catalog, from peek-a-boo plushies and soothing bedtime helpers to AI pets and dancing robots.
             </p>
           </div>
 
-          <div className="deck-directions-grid">
-            <article className="deck-dir-card tone-blue" data-reveal>
-              <span className="dir-circle blue">01</span>
-              <small>LEARNING</small>
-              <h3>Curiosity into confidence</h3>
-              <p>
-                Exploration, spoken practice and guided discovery that adapt to individual interests.
-              </p>
-            </article>
+          <div className="deck-catalog-grid">
+            {CATALOG_DIRECTIONS.map((item) => (
+              <article key={item.code} className={`deck-dir-card deck-catalog-card tone-${item.tone}`} data-reveal>
+                <div className="deck-catalog-media">
+                  <Image
+                    src={item.image}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1120px) 50vw, 25vw"
+                    alt={item.alt}
+                  />
+                  <span className={`dir-circle dir-circle-badge ${item.tone}`}>{item.num}</span>
+                  <span className="deck-catalog-code">{item.code}</span>
+                </div>
 
-            <article className="deck-dir-card tone-amber" data-reveal>
-              <span className="dir-circle amber">02</span>
-              <small>IMAGINATION</small>
-              <h3>Ideas into stories</h3>
-              <p>
-                Multilingual storytelling and playful prompts that spark creative thinking.
-              </p>
-            </article>
-
-            <article className="deck-dir-card tone-teal" data-reveal>
-              <span className="dir-circle teal">03</span>
-              <small>CONNECTION</small>
-              <h3>Interaction into belonging</h3>
-              <p>
-                Gentle conversational experiences and shared activities that encourage expression and connection.
-              </p>
-            </article>
+                <div className="deck-catalog-body">
+                  <small>{item.category}</small>
+                  <h3>{item.title}</h3>
+                  <p>{item.summary}</p>
+                  {item.points.length > 4 ? (
+                    <ul className="deck-catalog-chips" aria-label={`${item.title} features`}>
+                      {item.points.map((pt) => (
+                        <li key={pt}>{pt}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <ul className="deck-catalog-points" aria-label={`${item.title} features`}>
+                      {item.points.map((pt) => (
+                        <li key={pt}>{pt}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
-
-          <p className="deck-disclosure-muted">
-            These are experience directions; product specifications and unreleased designs are intentionally not shown.
-          </p>
         </div>
       </section>
 

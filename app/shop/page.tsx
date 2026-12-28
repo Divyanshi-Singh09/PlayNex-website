@@ -52,7 +52,7 @@ export default async function Shop() {
       <section className="section wrap shop-main" id="playnex-catalog">
         <div className="section-split" data-reveal>
           <div>
-            <Eyebrow>01 / OFFICIAL PLAYNEX CATALOG</Eyebrow>
+            <Eyebrow>OFFICIAL PLAYNEX CATALOG</Eyebrow>
             <h2>
               Crafted for<br />
               <em>connection</em>

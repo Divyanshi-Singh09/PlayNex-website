@@ -5,11 +5,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import CompanionVisual from '@/components/CompanionVisual';
 import DemoPlayground from '@/components/DemoPlayground';
+import LanguageShowcase from '@/components/LanguageShowcase';
 import { Arrow, Spark, Heart, Wave, Shield } from '@/components/Icons';
-import { Eyebrow, LinkButton, Marquee, BottomCTA } from '@/components/Shared';
+import { Eyebrow, Marquee, BottomCTA } from '@/components/Shared';
 import HomeReviewsSlider from '@/components/HomeReviewsSlider';
 import type { ProductReview } from '@/app/api/reviews/route';
-import { HomeFeeling } from '@/components/HomeImmersive';
 import { HomeLetter, HomeVision } from '@/components/HomeSections';
 import Perspectives from '@/components/Perspectives';
 import { getPerspectives } from '@/lib/perspectives';
@@ -66,9 +66,8 @@ export default async function Home() {
                 Meet PlayNex. A new vision for interactive items that invite conversation, spark curiosity, and make room for moments that matter. For every age. For everyday life.
               </p>
               <div className="hero-buttons">
-                <LinkButton href="/shop">Explore the shop</LinkButton>
                 <Link href="/experience" className="text-button light-text">
-                  <span className="play-circle">✳</span> Experience PlayNex
+                  <span className="play-circle">✳</span> Explore our Super Intelligent companions
                 </Link>
               </div>
             </div>
@@ -90,7 +89,6 @@ export default async function Home() {
       <section className="home-philosophy section wrap" id="philosophy">
         <div className="section-split" data-reveal>
           <div>
-            <Eyebrow>01 / WHAT WE BELIEVE</Eyebrow>
             <h2>Technology should<br />feel a little more <em>human</em></h2>
           </div>
           <p className="section-explainer">
@@ -127,13 +125,26 @@ export default async function Home() {
           <article data-reveal className="belief-card belief-cream">
             <span className="card-index">03 / CONNECT</span>
             <div className="belief-graphic connection-graphic">
-              <Heart size={78} />
+              <Heart size={64} />
               <i>✦</i>
               <i>✦</i>
             </div>
             <div className="belief-info">
               <h3>Small moments<br />Real meaning</h3>
               <p>Thoughtful experiences for everyday connection.</p>
+            </div>
+            <span className="corner-arrow">↗</span>
+          </article>
+          <article data-reveal className="belief-card belief-together">
+            <span className="card-index">04 / TOGETHER</span>
+            <div className="belief-graphic together-graphic" aria-hidden="true">
+              <i className="together-ring-left" />
+              <i className="together-ring-right" />
+              <span>∞</span>
+            </div>
+            <div className="belief-info">
+              <h3>For every<br />generation</h3>
+              <p>Curiosity and companionship don&apos;t have an age limit.</p>
             </div>
             <span className="corner-arrow">↗</span>
           </article>
@@ -149,30 +160,36 @@ export default async function Home() {
             <span className="spotlight-tag">DESIGNED AROUND THE HUMAN EXPERIENCE</span>
           </div>
           <div className="spotlight-copy" data-reveal>
-            <Eyebrow>02 / MORE THAN A PRODUCT</Eyebrow>
-            <h2>Familiar in form<br /><em>New in feeling</em></h2>
-            <p>
-              Comforting to approach, thoughtful in the way it responds, and designed to fit naturally into life rather than interrupt it.
-            </p>
-            <div className="spotlight-points">
-              <div>
+            <h2>PlayNex Super<br /><em>Intelligent Companions</em></h2>
+            <div className="spotlight-points spotlight-ai-features">
+              <div className="sp-item sp-blue">
                 <span>01</span>
-                <strong>Approachable by design</strong>
-                <p>A warm, welcoming experience for every generation.</p>
+                <strong>Intelligent voice recognition</strong>
+                <p>AI speech processing recognises spoken words so people can talk to their companion naturally.</p>
               </div>
-              <div>
+              <div className="sp-item sp-teal">
                 <span>02</span>
-                <strong>Conversation-led</strong>
-                <p>Interactions built around language, imagination, and curiosity.</p>
+                <strong>Conversational AI</strong>
+                <p>Each character has a distinct personality that shapes its voice and the way it responds.</p>
               </div>
-              <div>
+              <div className="sp-item sp-green">
                 <span>03</span>
-                <strong>Grounded in purpose</strong>
-                <p>Human needs guide what technology should do.</p>
+                <strong>Child safety</strong>
+                <p>Content filters help keep conversations appropriate for children.</p>
+              </div>
+              <div className="sp-item sp-amber">
+                <span>04</span>
+                <strong>Secure cloud connectivity</strong>
+                <p>Integrated hardware and software connect each companion securely to cloud services.</p>
+              </div>
+              <div className="sp-item sp-coral">
+                <span>05</span>
+                <strong>Mobile and web access</strong>
+                <p>The mobile app and interactive web platform encourage curiosity, creativity and exploration through conversation.</p>
               </div>
             </div>
-            <Link href="/our-story" className="text-button">
-              Discover our philosophy <Arrow size={18} />
+            <Link href="/technology" className="text-button">
+              Explore our technology <Arrow size={18} />
             </Link>
           </div>
         </div>
@@ -182,12 +199,14 @@ export default async function Home() {
         <div className="wrap">
           <div className="section-split" data-reveal>
             <div>
-              <Eyebrow light>03 / EXPERIENCE THE IDEA</Eyebrow>
               <h2>A conversation<br />can begin <em>anywhere</em></h2>
             </div>
-            <p className="section-explainer">
-              Not a technical demo. A feeling. Explore examples of the kinds of everyday exchanges that inspire us.
-            </p>
+            <div className="demo-header-aside">
+              <p className="section-explainer">
+                Not a technical demo. A feeling. We work across different languages to make everyday conversations feel natural, welcoming, and close to home.
+              </p>
+              <LanguageShowcase />
+            </div>
           </div>
           <DemoPlayground />
         </div>
@@ -197,12 +216,10 @@ export default async function Home() {
       <Perspectives section={perspectives} />
       <HomeReviewsSlider initialReviews={reviews} />
 
-      <HomeFeeling />
-
       <section className="research-feature" data-reveal>
         <div className="research-feature-inner wrap">
           <div className="research-copy">
-            <Eyebrow light>05 / THE THINKING BEHIND IT</Eyebrow>
+            <Eyebrow light>THE THINKING BEHIND IT</Eyebrow>
             <h2>Warm in nature<br /><em>Rigorous in thinking</em></h2>
             <p>
               Meaningful companionship asks for both imagination and care. Our approach starts with people, builds through research, and stays thoughtful about what technology should and should not do.
@@ -227,7 +244,7 @@ export default async function Home() {
 
       <section className="all-ages-section section wrap" data-reveal>
         <div className="age-header">
-          <Eyebrow>06 / FOR EVERY GENERATION</Eyebrow>
+          <Eyebrow>FOR EVERY GENERATION</Eyebrow>
           <h2>Because being human<br /><em>is for all of us</em></h2>
           <p>
             For someone bursting with questions. For someone taking a moment to pause. For anyone who simply wants a little more connection.

@@ -4,13 +4,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type {StoreProduct} from '@/lib/shopify';
 import {useCart, price} from './CartProvider';
-import {useAuth} from './AuthProvider';
 
 export function AddToCart({product, category = 'original'}: {product: StoreProduct; category?: 'original' | 'discover'}) {
   const [variant, setVariant] = useState(product.variants.find((v) => v.availableForSale) || product.variants[0]);
   const [quantity, setQuantity] = useState(1);
   const {add} = useCart();
-  const {user, openAuthModal} = useAuth();
 
   const handleAdd = () => {
     if (!variant || !variant.availableForSale) return;
@@ -27,15 +25,7 @@ export function AddToCart({product, category = 'original'}: {product: StoreProdu
       category
     };
 
-    // Require sign-in before adding any item to the bag
-    if (!user) {
-      openAuthModal(item);
-      return;
-    }
-
-    if (!add(item)) {
-      openAuthModal(item);
-    }
+    add(item);
   };
 
   return (
@@ -79,7 +69,7 @@ export function AddToCart({product, category = 'original'}: {product: StoreProdu
       </div>
 
       <p className="purchase-note">
-        Calculated shipping and applicable taxes are confirmed at checkout. Verified with Shopify Customer Accounts.
+        Calculated shipping and applicable taxes are confirmed when ordering opens.
       </p>
     </div>
   );
@@ -199,7 +189,6 @@ export function StoreProductCard({
   category?: 'original' | 'discover';
 }) {
   const {add} = useCart();
-  const {user, openAuthModal} = useAuth();
   const [justAdded, setJustAdded] = useState(false);
 
   const initialVariant = product.variants?.find((v) => v.availableForSale) || product.variants?.[0];
@@ -223,17 +212,7 @@ export function StoreProductCard({
       category
     };
 
-    // Require sign-in before adding any item to the bag
-    if (!user) {
-      openAuthModal(item);
-      return;
-    }
-
-    if (!add(item)) {
-      openAuthModal(item);
-      return;
-    }
-
+    add(item);
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1600);
   };

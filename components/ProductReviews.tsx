@@ -1,7 +1,6 @@
 'use client';
 
 import React, {useState, useEffect, useMemo} from 'react';
-import {useAuth} from './AuthProvider';
 import type {ProductReview} from '@/app/api/reviews/route';
 
 export default function ProductReviews({
@@ -11,8 +10,6 @@ export default function ProductReviews({
   productHandle: string;
   productTitle: string;
 }) {
-  const {user, openAuthModal} = useAuth();
-
   const [reviews, setReviews] = useState<ProductReview[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
@@ -65,13 +62,6 @@ export default function ProductReviews({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    // Guard: strictly ensure user is logged in
-    if (!user) {
-      openAuthModal();
-      return;
-    }
-
     setError(null);
     setSubmitting(true);
 
@@ -131,7 +121,7 @@ export default function ProductReviews({
             className="button button-blue reviews-write-btn"
             onClick={handleStartReview}
           >
-            {user ? 'Write a review ↗' : 'Sign in to review 🔒'}
+            Write a review ↗
           </button>
         )}
       </div>
@@ -146,48 +136,13 @@ export default function ProductReviews({
       {/* Review Form Area */}
       {showForm && (
         <div className="reviews-form-card">
-          {!user ? (
-            /* Sign-in gate for guest users */
-            <div className="review-auth-gate">
-              <span className="review-auth-gate-icon">🔒</span>
-              <div className="review-auth-gate-copy">
-                <h3>Customer sign-in required</h3>
-                <p>
-                  To keep all reviews authentic and helpful, only customers signed into a verified PlayNex account can publish reviews.
-                </p>
-                <div className="review-auth-gate-buttons">
-                  <button
-                    type="button"
-                    className="button button-blue"
-                    onClick={() => openAuthModal()}
-                  >
-                    Sign in or Create account ↗
-                  </button>
-                  <button
-                    type="button"
-                    className="reviews-cancel-btn"
-                    onClick={() => setShowForm(false)}
-                  >
-                    Cancel
-                  </button>
-                </div>
+          <form onSubmit={handleSubmit} className="reviews-active-form">
+            <div className="reviews-form-top">
+              <div>
+                <span className="micro-label">WRITE A REVIEW FOR</span>
+                <h3>{productTitle}</h3>
               </div>
             </div>
-          ) : (
-            /* Active Form for Authenticated Customers */
-            <form onSubmit={handleSubmit} className="reviews-active-form">
-              <div className="reviews-form-top">
-                <div>
-                  <span className="micro-label">WRITE A REVIEW FOR</span>
-                  <h3>{productTitle}</h3>
-                </div>
-                <div className="review-author-pill">
-                  <span className="review-author-dot" />
-                  <span>
-                    Reviewing as <strong>{user.firstName || user.displayName}</strong> (Verified)
-                  </span>
-                </div>
-              </div>
 
               {error && (
                 <div className="auth-error-box" role="alert">
@@ -270,7 +225,6 @@ export default function ProductReviews({
                 </button>
               </div>
             </form>
-          )}
         </div>
       )}
 
@@ -289,7 +243,6 @@ export default function ProductReviews({
                   {'★'.repeat(r.rating)}
                   {'☆'.repeat(Math.max(0, 5 - r.rating))}
                 </div>
-                <time className="review-date">{r.date}</time>
               </div>
 
               <h4 className="review-title">{r.title}</h4>
@@ -297,11 +250,6 @@ export default function ProductReviews({
 
               <div className="review-footer">
                 <span className="review-author-name">{r.author}</span>
-                {r.verified && (
-                  <span className="review-verified-badge">
-                    <span className="review-check-icon">✓</span> Verified Buyer
-                  </span>
-                )}
               </div>
             </article>
           ))
@@ -315,7 +263,7 @@ export default function ProductReviews({
               className="button button-blue"
               onClick={handleStartReview}
             >
-              {user ? 'Write the first review ↗' : 'Sign in to review 🔒'}
+              Write the first review ↗
             </button>
           </div>
         )}

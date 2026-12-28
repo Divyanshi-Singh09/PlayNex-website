@@ -2,13 +2,55 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Eyebrow, BottomCTA } from '@/components/Shared';
 import { Arrow, Wave, Shield, Heart } from '@/components/Icons';
+import DpdpComplianceSection from '@/components/DpdpComplianceSection';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/technology' },
-  title: 'Technology & design ideology',
+  title: 'About the technology',
   description:
-    'Start with the person, not the device: PlayNex’s Understand–Create–Validate framework and responsible innovation pillars.',
+    'From a question to a reply: how PlayNex listens, transcribes, responds, and speaks alongside character controls, device & cloud services, and web software.',
 };
+
+const VOICE_FLOW_STEPS = [
+  {
+    title: 'Listen',
+    description: 'The device captures the child’s speech.',
+  },
+  {
+    title: 'Transcribe',
+    description: 'Speech recognition turns the recording into text.',
+  },
+  {
+    title: 'Respond',
+    description:
+      'The AI service selected by PlayNex generates a reply using the character’s persona and conversation settings.',
+  },
+  {
+    title: 'Speak',
+    description: 'Text-to-speech converts the reply into a spoken answer.',
+  },
+];
+
+const TECH_ARCHITECTURE_BLOCKS = [
+  {
+    accent: 'bar-teal',
+    title: 'Character and content',
+    description:
+      'PlayNex defines each character’s personality and conversation settings. Content filters help screen material for children.',
+  },
+  {
+    accent: 'bar-blue',
+    title: 'Device and cloud services',
+    description:
+      'Firmware runs on the device. A mobile app connects it to the network. Backend services authenticate the device, manage settings and monitor usage.',
+  },
+  {
+    accent: 'bar-gold',
+    title: 'Web application and software',
+    description:
+      'A software interface (API) lets the web app show the character, its persona and interactions. PlayNex’s software package includes the device interface, source code, documentation and reference code for the approved development team.',
+  },
+];
 
 export default function Technology() {
   return (
@@ -16,17 +58,17 @@ export default function Technology() {
       <section className="inner-hero tech-hero">
         <div className="wrap tech-hero-layout">
           <div>
-            <Eyebrow light>OUR DESIGN IDEOLOGY</Eyebrow>
+            <Eyebrow light>ABOUT THE TECHNOLOGY</Eyebrow>
             <h1>
-              Start with the person,
+              From a question
               <br />
-              <em>not the device</em>
+              <em>to a reply</em>
             </h1>
             <p>
-              A practical framework for turning genuine human needs into meaningful consumer technology.
+              How voice recognition, character personas, device firmware, and cloud services work together inside every PlayNex conversation.
             </p>
-            <a href="#framework" className="button button-white">
-              Explore the framework <Arrow size={17} />
+            <a href="#how-it-works" className="button button-white">
+              See how it works <Arrow size={17} />
             </a>
           </div>
           <div className="tech-scene">
@@ -54,52 +96,57 @@ export default function Technology() {
         </div>
       </section>
 
-      {/* Slide 5: OUR DESIGN IDEOLOGY — Start with the person, not the device */}
-      <section className="section deck-cream-band" id="framework">
+      {/* About the Technology — From a question to a reply */}
+      <section className="section tech-page-section" id="how-it-works">
         <div className="wrap">
-          <div className="deck-slide-head" data-reveal>
-            <Eyebrow>OUR DESIGN IDEOLOGY</Eyebrow>
-            <span className="deck-amber-rule" aria-hidden="true" />
-            <h2>
-              Understand. Create. <em>Validate.</em>
-            </h2>
-            <p className="deck-lead">
-              A practical framework for turning genuine human needs into meaningful consumer technology
-            </p>
+          <div className="tech-flow-head" data-reveal>
+            <div>
+              <Eyebrow>ABOUT THE TECHNOLOGY</Eyebrow>
+              <h2>
+                From a question to a <em>reply</em>
+              </h2>
+              <blockquote className="tech-question-quote">
+                &ldquo;Why does the moon follow our car?&rdquo;
+              </blockquote>
+            </div>
+
+            <div className="tech-waveform-graphic" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+            </div>
           </div>
 
-          <div className="deck-ideology-grid">
-            <article className="deck-ideology-card tone-teal" data-reveal>
-              <span className="ideology-num">01</span>
-              <span className="ideology-bar" aria-hidden="true" />
-              <h3>Understand</h3>
-              <p>
-                Listen to families, learners, caregivers and individuals to understand real needs, routines and barriers.
-              </p>
-            </article>
-
-            <article className="deck-ideology-card tone-amber" data-reveal>
-              <span className="ideology-num">02</span>
-              <span className="ideology-bar" aria-hidden="true" />
-              <h3>Create</h3>
-              <p>
-                Translate these needs into intuitive interactions, inclusive experiences and thoughtful physical forms.
-              </p>
-            </article>
-
-            <article className="deck-ideology-card tone-blue" data-reveal>
-              <span className="ideology-num">03</span>
-              <span className="ideology-bar" aria-hidden="true" />
-              <h3>Validate</h3>
-              <p>
-                Prototype, observe usability, gather feedback and refine with safety and accessibility in mind.
-              </p>
-            </article>
+          <div className="tech-flow-band" data-reveal>
+            <ol className="tech-flow-list">
+              {VOICE_FLOW_STEPS.map((step) => (
+                <li key={step.title} className="tech-flow-step">
+                  <span className="tech-flow-dot" aria-hidden="true" />
+                  <strong>{step.title}</strong>
+                  <p>{step.description}</p>
+                </li>
+              ))}
+            </ol>
           </div>
 
-          <p className="deck-closing-line">
-            The product is the medium; the experience is the purpose.
-          </p>
+          <div className="tech-arch-grid">
+            {TECH_ARCHITECTURE_BLOCKS.map((block) => (
+              <article
+                key={block.title}
+                className={`deck-pillar-card tech-arch-card ${block.accent}`}
+                data-reveal
+              >
+                <h3>{block.title}</h3>
+                <p>{block.description}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -148,6 +195,8 @@ export default function Technology() {
           </div>
         </div>
       </section>
+
+      <DpdpComplianceSection />
 
       <section className="section wrap">
         <div className="section-split">

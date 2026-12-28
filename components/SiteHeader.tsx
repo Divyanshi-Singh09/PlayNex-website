@@ -5,8 +5,6 @@ import Image from 'next/image';
 import {usePathname} from 'next/navigation';
 import {useEffect, useState} from 'react';
 import {Arrow, MenuIcon, Close} from './Icons';
-import CartButton from './CartButton';
-import AccountButton from './AccountButton';
 
 const left = [
   {href: '/shop', label: 'Shop'},
@@ -105,9 +103,9 @@ export default function SiteHeader() {
 
           <Link href="/" className="main-logo" aria-label="PlayNex home">
             <Image
-              src="/images/playnex-horizontal.png"
-              width={220}
-              height={72}
+              src="/images/playnex-nav-logo.png"
+              width={230}
+              height={70}
               priority
               unoptimized
               alt="PlayNex Interactive Technologies"
@@ -125,14 +123,16 @@ export default function SiteHeader() {
                 {x.label}
               </Link>
             ))}
-            <Link href="/contact" className="nav-cta">
+            <button
+              type="button"
+              className="nav-cta"
+              onClick={() => window.dispatchEvent(new Event('playnex:open-chat'))}
+            >
               Say hello <Arrow size={15} />
-            </Link>
+            </button>
           </div>
 
           <div className="header-tools">
-            <AccountButton />
-            <CartButton />
             <button
               type="button"
               className="menu-btn"
@@ -163,12 +163,12 @@ export default function SiteHeader() {
             aria-label="PlayNex home"
           >
             <Image
-              src="/images/playnex-horizontal.png"
-              width={160}
-              height={52}
+              src="/images/playnex-nav-logo.png"
+              width={184}
+              height={56}
               priority
               unoptimized
-              alt="PlayNex"
+              alt="PlayNex Interactive Technologies"
             />
           </Link>
           <button

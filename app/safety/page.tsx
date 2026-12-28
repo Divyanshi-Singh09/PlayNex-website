@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Eyebrow, BottomCTA } from '@/components/Shared';
 import { Shield, Check } from '@/components/Icons';
+import DpdpComplianceSection from '@/components/DpdpComplianceSection';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/safety' },
@@ -40,7 +41,7 @@ export default function Safety() {
       <section className="section deck-cream-band">
         <div className="wrap">
           <div className="deck-slide-head" data-reveal>
-            <Eyebrow>01 / RESPONSIBLE INNOVATION PILLARS</Eyebrow>
+            <Eyebrow>RESPONSIBLE INNOVATION PILLARS</Eyebrow>
             <span className="deck-amber-rule" aria-hidden="true" />
             <h2>
               Four commitments guiding <em>every companion</em>
@@ -84,7 +85,7 @@ export default function Safety() {
 
       <section className="trust-statement">
         <div className="wrap">
-          <Eyebrow light>02 / AN IMPORTANT DISTINCTION</Eyebrow>
+          <Eyebrow light>AN IMPORTANT DISTINCTION</Eyebrow>
           <h2>
             Intent is not
             <br />
@@ -96,9 +97,11 @@ export default function Safety() {
         </div>
       </section>
 
+      <DpdpComplianceSection />
+
       <section className="section wrap">
         <div className="center-heading">
-          <Eyebrow>03 / BEFORE THE FIRST PRODUCT LAUNCH</Eyebrow>
+          <Eyebrow>BEFORE THE FIRST PRODUCT LAUNCH</Eyebrow>
           <h2>
             Transparency is part
             <br />

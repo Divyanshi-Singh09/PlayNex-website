@@ -1,43 +1,67 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import {
-  ArrowUp,
   Arrow,
   InstagramIcon,
-  YouTubeIcon,
   FacebookIcon,
-  XIcon,
   LinkedInIcon,
   WhatsAppIcon
 } from './Icons';
 
 export default function SiteFooter() {
   return (
-    <footer className="footer">
-      <div className="footer-top wrap">
-        <div>
-          <span className="eyebrow light">STAY HUMAN. STAY CURIOUS.</span>
-          <h2>
-            More than products<br />
-            <em>Moments that matter</em>
-          </h2>
-        </div>
-        <Link href="/contact" className="button button-white">
-          Start a conversation <ArrowUp size={19} />
-        </Link>
-      </div>
+    <>
+      <section className="footer-banner-band" aria-label="PlayNex brand promise">
+        <div className="footer-top wrap">
+          <span className="banner-orb banner-orb-left" aria-hidden="true" />
+          <span className="banner-orb banner-orb-right" aria-hidden="true" />
 
-      <div className="footer-bottom wrap">
-        <div className="footer-logo">
-          <div className="footer-logo-frame">
+          <div className="footer-banner-inner">
             <Image
-              src="/images/playnex-horizontal.png"
-              width={200}
-              height={65}
+              src="/images/playnex-nav-logo.png"
+              width={230}
+              height={70}
               unoptimized
-              alt="PlayNex"
+              alt="PlayNex Interactive Technologies"
+              className="footer-banner-logo"
             />
+
+            <div className="footer-banner-pill">
+              <span>CONNECT &nbsp;·&nbsp; INTERACT &nbsp;·&nbsp; THRIVE</span>
+            </div>
+
+            <h2>
+              More than products
+              <span className="footer-heading-sep" aria-hidden="true"> · </span>
+              <br className="footer-heading-break" />
+              <em>Moments that matter</em>
+            </h2>
+
+            <p className="footer-banner-sub">
+              Thoughtful interactive companions crafted for curiosity, calm, and everyday connection.
+            </p>
+
+            <ul className="footer-banner-traits" aria-label="PlayNex pillars">
+              <li>
+                <span className="trait-dot dot-green" aria-hidden="true" />
+                Screen-Free Comfort
+              </li>
+              <li>
+                <span className="trait-dot dot-amber" aria-hidden="true" />
+                For Every Age
+              </li>
+              <li>
+                <span className="trait-dot dot-coral" aria-hidden="true" />
+                Built with Care
+              </li>
+            </ul>
           </div>
+        </div>
+      </section>
+
+      <footer className="footer">
+        <div className="footer-bottom wrap">
+        <div className="footer-logo">
           <p>
             PlayNex original creations engineered for meaningful connection.<br />
             Connection, at every age.
@@ -58,16 +82,6 @@ export default function SiteFooter() {
                 <InstagramIcon size={18} />
               </a>
               <a
-                href="https://www.youtube.com/@playnexinteractive"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="PlayNex on YouTube"
-                className="footer-social-btn youtube"
-                title="YouTube"
-              >
-                <YouTubeIcon size={18} />
-              </a>
-              <a
                 href="https://www.facebook.com/playnexinteractive"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -76,16 +90,6 @@ export default function SiteFooter() {
                 title="Facebook"
               >
                 <FacebookIcon size={18} />
-              </a>
-              <a
-                href="https://x.com/playnex_ai"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="PlayNex on X"
-                className="footer-social-btn x"
-                title="X (Twitter)"
-              >
-                <XIcon size={16} />
               </a>
               <a
                 href="https://www.linkedin.com/company/playnex-interactive"
@@ -109,6 +113,25 @@ export default function SiteFooter() {
               </a>
             </div>
           </div>
+
+          <Link
+            href="/privacy"
+            className="footer-dpdp-badge"
+            aria-label="DPDP Act, 2023 privacy policy notice"
+          >
+            <Image
+              src="/images/dpdp-act-badge.png"
+              width={46}
+              height={46}
+              unoptimized
+              alt="India Digital Personal Data Protection Act, 2023 badge"
+              className="footer-dpdp-img"
+            />
+            <span className="footer-dpdp-text">
+              <strong>DPDP Act, 2023</strong>
+              <small>Data Privacy Aligned</small>
+            </span>
+          </Link>
         </div>
 
         <div className="footer-columns">
@@ -135,8 +158,7 @@ export default function SiteFooter() {
           <div>
             <span>SOCIAL</span>
             <a href="https://www.instagram.com/playnexinteractive" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-            <a href="https://www.youtube.com/@playnexinteractive" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-            <a href="https://x.com/playnex_ai" target="_blank" rel="noopener noreferrer">X / Twitter ↗</a>
+            <a href="https://www.facebook.com/playnexinteractive" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
             <a href="https://www.linkedin.com/company/playnex-interactive" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           </div>
         </div>
@@ -149,6 +171,7 @@ export default function SiteFooter() {
           Back to top <Arrow size={14} />
         </Link>
       </div>
-    </footer>
+      </footer>
+    </>
   );
 }

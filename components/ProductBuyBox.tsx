@@ -4,7 +4,6 @@ import React, {useState} from 'react';
 import Link from 'next/link';
 import type {StoreProduct, Variant} from '@/lib/shopify';
 import {useCart} from './CartProvider';
-import {useAuth} from './AuthProvider';
 
 interface ProductBuyBoxProps {
   product: StoreProduct;
@@ -21,7 +20,6 @@ export default function ProductBuyBox({product, category = 'original'}: ProductB
   const [buyingNow, setBuyingNow] = useState(false);
 
   const {add, setOpen} = useCart();
-  const {user, openAuthModal} = useAuth();
 
   const buildCartItem = () => {
     if (!variant || !variant.availableForSale) return null;
@@ -43,17 +41,7 @@ export default function ProductBuyBox({product, category = 'original'}: ProductB
     const item = buildCartItem();
     if (!item) return;
 
-    // Guests cannot add items to the bag without signing in first
-    if (!user) {
-      openAuthModal(item);
-      return;
-    }
-
-    if (!add(item)) {
-      openAuthModal(item);
-      return;
-    }
-
+    add(item);
     setAddedAnimation(true);
     setTimeout(() => setAddedAnimation(false), 2000);
 
@@ -67,25 +55,13 @@ export default function ProductBuyBox({product, category = 'original'}: ProductB
     if (!item || !variant) return;
     setBuyingNow(true);
 
-    // If user is not logged in, do not add to bag yet; prompt sign in with pending item
-    if (!user) {
-      openAuthModal(item);
-      setBuyingNow(false);
-      return;
-    }
-
     try {
       handleAddToCart(false);
       const res = await fetch('/api/shopify/cart', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
-          lines: [{merchandiseId: variant.id, quantity}],
-          customerInfo: {
-            phone: user?.phone,
-            email: user?.email,
-            countryCode: 'IN'
-          }
+          lines: [{merchandiseId: variant.id, quantity}]
         })
       });
 

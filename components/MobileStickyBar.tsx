@@ -4,7 +4,6 @@ import {useState, useEffect} from 'react';
 import Image from 'next/image';
 import type {StoreProduct} from '@/lib/shopify';
 import {useCart, price} from './CartProvider';
-import {useAuth} from './AuthProvider';
 
 export default function MobileStickyBar({
   product,
@@ -16,7 +15,6 @@ export default function MobileStickyBar({
   const [visible, setVisible] = useState(false);
   const [added, setAdded] = useState(false);
   const {add, setOpen} = useCart();
-  const {user, openAuthModal} = useAuth();
 
   const variant = product.variants?.find((v) => v.availableForSale) || product.variants?.[0];
 
@@ -52,17 +50,7 @@ export default function MobileStickyBar({
     const item = buildItem();
     if (!item) return;
 
-    // Guests cannot add items to the bag without signing in first
-    if (!user) {
-      openAuthModal(item);
-      return;
-    }
-
-    if (!add(item)) {
-      openAuthModal(item);
-      return;
-    }
-
+    add(item);
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
 
@@ -75,23 +63,13 @@ export default function MobileStickyBar({
     const item = buildItem();
     if (!item) return;
 
-    if (!user) {
-      openAuthModal(item);
-      return;
-    }
-
     try {
       handleAdd(false);
       const res = await fetch('/api/shopify/cart', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
-          lines: [{merchandiseId: variant.id, quantity: 1}],
-          customerInfo: {
-            phone: user?.phone,
-            email: user?.email,
-            countryCode: 'IN'
-          }
+          lines: [{merchandiseId: variant.id, quantity: 1}]
         })
       });
       const data = await res.json();
