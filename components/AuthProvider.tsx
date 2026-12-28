@@ -8,7 +8,7 @@ type AuthContextType = {
   user: CustomerUser | null;
   loading: boolean;
   isAuthModalOpen: boolean;
-  authModalReason: 'checkout' | 'account' | null;
+  authModalReason: 'checkout' | 'account' | 'cart' | null;
   pendingCartItem: CartItem | null;
   login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   register: (data: {
@@ -40,9 +40,13 @@ type AuthContextType = {
   refreshUser: () => Promise<CustomerUser | null>;
   logout: () => Promise<void>;
   recoverPassword: (email: string) => Promise<{ success: boolean; error?: string }>;
-  openAuthModal: (reasonOrItem?: 'checkout' | 'account' | CartItem) => void;
+  openAuthModal: (reasonOrItem?: 'checkout' | 'account' | 'cart' | CartItem) => void;
   closeAuthModal: () => void;
 };
+
+function getCustomerCartKey(customer: CustomerUser) {
+  return (customer.id || customer.email || '').trim().toLowerCase();
+}
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
@@ -58,9 +62,10 @@ export function AuthProvider({children}: {children: React.ReactNode}) {
   });
   const [loading, setLoading] = useState(true);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [authModalReason, setAuthModalReason] = useState<'checkout' | 'account' | null>(null);
+  const [authModalReason, setAuthModalReason] = useState<'checkout' | 'account' | 'cart' | null>(null);
   const [pendingCartItem, setPendingCartItem] = useState<CartItem | null>(null);
   const cart = useCart();
+  const {loadForUser, resetActiveBag, setOpen: setCartOpen, showToast} = cart;
 
   // Load session from cookie on mount
   const refreshUser = useCallback(async () => {
@@ -73,6 +78,7 @@ export function AuthProvider({children}: {children: React.ReactNode}) {
           try {
             localStorage.setItem('playnex_customer_user', JSON.stringify(data.customer));
           } catch {}
+          loadForUser(getCustomerCartKey(data.customer));
           return data.customer;
         }
       }
@@ -80,7 +86,7 @@ export function AuthProvider({children}: {children: React.ReactNode}) {
       console.error('Session refresh failed:', err);
     }
     return null;
-  }, []);
+  }, [loadForUser]);
 
   useEffect(() => {
     let mounted = true;
@@ -94,20 +100,35 @@ export function AuthProvider({children}: {children: React.ReactNode}) {
             try {
               localStorage.setItem('playnex_customer_user', JSON.stringify(data.customer));
             } catch {}
+            loadForUser(getCustomerCartKey(data.customer));
           } else if (mounted) {
             setUser(null);
             try {
               localStorage.removeItem('playnex_customer_user');
             } catch {}
+            resetActiveBag();
           }
         } else if (mounted) {
           setUser(null);
           try {
             localStorage.removeItem('playnex_customer_user');
           } catch {}
+          resetActiveBag();
         }
       } catch (err) {
         console.error('Session check failed:', err);
+        if (mounted) {
+          // On transient network error, restore cached user's bag only if cached session exists
+          try {
+            const saved = localStorage.getItem('playnex_customer_user');
+            if (saved) {
+              const parsed = JSON.parse(saved) as CustomerUser;
+              if (parsed?.id || parsed?.email) {
+                loadForUser(getCustomerCartKey(parsed));
+              }
+            }
+          } catch {}
+        }
       } finally {
         if (mounted) setLoading(false);
       }
@@ -116,13 +137,13 @@ export function AuthProvider({children}: {children: React.ReactNode}) {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [loadForUser, resetActiveBag]);
 
-  const openAuthModal = useCallback((reasonOrItem?: 'checkout' | 'account' | CartItem) => {
+  const openAuthModal = useCallback((reasonOrItem?: 'checkout' | 'account' | 'cart' | CartItem) => {
     // If the person is already signed in, do NOT ask them for signin!
     if (user) {
-      if (reasonOrItem === 'checkout') {
-        cart.setOpen(true);
+      if (reasonOrItem === 'checkout' || reasonOrItem === 'cart') {
+        setCartOpen(true);
       }
       return;
     }
@@ -132,16 +153,18 @@ export function AuthProvider({children}: {children: React.ReactNode}) {
       setPendingCartItem(null);
     } else if (reasonOrItem && typeof reasonOrItem === 'object') {
       setPendingCartItem(reasonOrItem);
-      setAuthModalReason(null);
+      setAuthModalReason('cart');
     } else {
       setAuthModalReason(null);
+      setPendingCartItem(null);
     }
     setIsAuthModalOpen(true);
-  }, [user, cart]);
+  }, [user, setCartOpen]);
 
   const closeAuthModal = useCallback(() => {
     setIsAuthModalOpen(false);
     setAuthModalReason(null);
+    setPendingCartItem(null);
   }, []);
 
   const handlePostAuthAction = useCallback(
@@ -152,17 +175,24 @@ export function AuthProvider({children}: {children: React.ReactNode}) {
       } catch {}
       setIsAuthModalOpen(false);
 
-      if (pendingCartItem) {
-        cart.add(pendingCartItem);
-        cart.setOpen(true);
+      const {restoredCount, addedPending} = loadForUser(
+        getCustomerCartKey(customer),
+        pendingCartItem
+      );
+
+      if (addedPending) {
         setPendingCartItem(null);
-      } else if (authModalReason === 'checkout') {
-        // Reopen cart drawer for checkout flow
-        cart.setOpen(true);
+      } else if (authModalReason === 'checkout' || authModalReason === 'cart') {
+        // Reopen cart drawer for checkout / bag flow
+        setCartOpen(true);
+      } else if (restoredCount > 0) {
+        showToast(
+          `Welcome back! ${restoredCount} saved ${restoredCount === 1 ? 'item is' : 'items are'} back in your bag.`
+        );
       }
       setAuthModalReason(null);
     },
-    [pendingCartItem, authModalReason, cart]
+    [pendingCartItem, authModalReason, loadForUser, setCartOpen, showToast]
   );
 
   const login = async (email: string, password: string) => {
@@ -208,7 +238,7 @@ export function AuthProvider({children}: {children: React.ReactNode}) {
       if (!res.ok || !resData.customer) {
         return {success: false, error: resData.error || 'Registration failed.'};
       }
-      handlePostAuthAction(resData.customer);
+      // Do not sign the user in automatically; caller redirects them to the login section
       return {success: true};
     } catch {
       return {success: false, error: 'Network error. Please try again.'};
@@ -271,10 +301,9 @@ export function AuthProvider({children}: {children: React.ReactNode}) {
         localStorage.removeItem('playnex_customer_user');
       } catch {}
       setPendingCartItem(null);
-      // Clear all items and close the bag when customer logs out
-      cart.clear();
-      cart.setOpen(false);
-      cart.showToast('Signed out. Your shopping bag has been cleared.');
+      // Remove items from the visible bag on logout while keeping them saved for this account's next sign-in
+      resetActiveBag();
+      showToast('Signed out. Sign back in anytime to see your saved bag.');
     }
   };
 

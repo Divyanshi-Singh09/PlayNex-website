@@ -38,9 +38,9 @@ export default function EditProfileModal({isOpen, onClose}: EditProfileModalProp
     setFirstName(user.firstName || '');
     setLastName(user.lastName || '');
 
-    // Format phone to strip +91 for clean editing in the input
+    // Format phone to strip +91 and keep digits only for clean editing in the input
     const rawPhone = user.phone || '';
-    const cleanPhone = rawPhone.replace(/^\+91/, '').trim();
+    const cleanPhone = rawPhone.replace(/^\+91/, '').replace(/\D/g, '').slice(0, 10);
     setPhone(cleanPhone);
 
     // Default address
@@ -64,7 +64,7 @@ export default function EditProfileModal({isOpen, onClose}: EditProfileModalProp
           if (parsed.zip) setZip(parsed.zip);
           if (parsed.country) setCountry(parsed.country);
           if (!cleanPhone && parsed.phone) {
-            setPhone(parsed.phone.replace(/^\+91/, '').trim());
+            setPhone(String(parsed.phone).replace(/^\+91/, '').replace(/\D/g, '').slice(0, 10));
           }
         }
       } catch {}
@@ -260,11 +260,14 @@ export default function EditProfileModal({isOpen, onClose}: EditProfileModalProp
                 <input
                   id="edit-phone"
                   type="tel"
-                  placeholder="98765 43210"
+                  inputMode="numeric"
+                  pattern="[0-9]{10}"
+                  title="Please enter a valid 10-digit mobile number (numbers only)"
+                  placeholder="9876543210"
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value.replace(/[^\d\s-]/g, ''))}
+                  onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                   disabled={submitting}
-                  maxLength={14}
+                  maxLength={10}
                   autoComplete="tel"
                 />
               </div>

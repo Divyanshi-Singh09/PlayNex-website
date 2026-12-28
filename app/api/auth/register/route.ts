@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Password must be at least 5 characters long.' }, { status: 400 });
     }
 
-    const { customer, token, expiresAt } = await customerRegister({
+    const { customer } = await customerRegister({
       firstName,
       lastName,
       email,
@@ -23,20 +23,15 @@ export async function POST(req: NextRequest) {
       address
     });
 
+    // Do not auto-sign in after account creation; user should sign in via the login section
     const response = NextResponse.json({
       success: true,
-      customer
-    });
-
-    const isProd = process.env.NODE_ENV === 'production';
-    const expires = new Date(expiresAt);
-
-    response.cookies.set('playnex_customer_token', token, {
-      httpOnly: true,
-      secure: isProd,
-      sameSite: 'lax',
-      path: '/',
-      expires
+      customer: {
+        id: customer.id,
+        email: customer.email,
+        firstName: customer.firstName,
+        lastName: customer.lastName
+      }
     });
 
     return response;

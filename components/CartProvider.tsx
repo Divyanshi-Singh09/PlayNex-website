@@ -1,5 +1,5 @@
 'use client';
-import React, {createContext, useContext, useEffect, useMemo, useState, useCallback} from 'react';
+import React, {createContext, useContext, useEffect, useMemo, useRef, useState, useCallback} from 'react';
 import {formatPrice} from '@/lib/shopify';
 
 export type CartItem = {
@@ -20,48 +20,79 @@ type CartContextType = {
   count: number;
   total: number;
   currency: string;
-  add: (item: CartItem) => void;
+  add: (item: CartItem) => boolean;
   remove: (id: string) => void;
   update: (id: string, quantity: number) => void;
   clear: () => void;
+  loadForUser: (userId: string, pendingItem?: CartItem | null) => { restoredCount: number; addedPending: boolean };
+  resetActiveBag: () => void;
   open: boolean;
   setOpen: (state: boolean) => void;
   showToast: (msg: string) => void;
 };
 
 const CartContext = createContext<CartContextType | null>(null);
-const KEY = 'playnex-shop-cart-v2';
+const LEGACY_KEY = 'playnex-shop-cart-v2';
+const USER_CART_PREFIX = 'playnex-shop-cart-user-v1:';
+
+function getUserCartKey(userId: string) {
+  return `${USER_CART_PREFIX}${encodeURIComponent(userId.trim().toLowerCase())}`;
+}
+
+function sanitizeItems(raw: unknown): CartItem[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter(
+      (x): x is CartItem =>
+        Boolean(x) &&
+        typeof x.id === 'string' &&
+        Number.isInteger(x.quantity) &&
+        x.quantity > 0
+    )
+    .slice(0, 50);
+}
+
+function readUserCart(userId: string): CartItem[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const value = localStorage.getItem(getUserCartKey(userId));
+    if (!value) return [];
+    return sanitizeItems(JSON.parse(value));
+  } catch {
+    return [];
+  }
+}
+
+function writeUserCart(userId: string, nextItems: CartItem[]) {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(getUserCartKey(userId), JSON.stringify(nextItems));
+  } catch {}
+}
+
+function mergeItem(list: CartItem[], item: CartItem): CartItem[] {
+  const found = list.find((x) => x.id === item.id);
+  return found
+    ? list.map((x) =>
+        x.id === item.id ? {...x, quantity: Math.min(10, x.quantity + item.quantity)} : x
+      )
+    : [...list, item];
+}
 
 export function CartProvider({children}: {children: React.ReactNode}) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [open, setOpen] = useState(false);
-  const [ready, setReady] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
+  const ownerIdRef = useRef<string | null>(null);
+  const itemsRef = useRef<CartItem[]>([]);
+
+  // Remove any legacy unauthenticated guest cart so signed-out visitors always start empty
   useEffect(() => {
     try {
-      const value = localStorage.getItem(KEY);
-      if (value) {
-        const v = JSON.parse(value);
-        if (Array.isArray(v)) {
-          setItems(
-            v
-              .filter((x) => x && typeof x.id === 'string' && Number.isInteger(x.quantity) && x.quantity > 0)
-              .slice(0, 50)
-          );
-        }
-      }
+      localStorage.removeItem(LEGACY_KEY);
     } catch {}
-    setReady(true);
   }, []);
-
-  useEffect(() => {
-    if (ready) {
-      try {
-        localStorage.setItem(KEY, JSON.stringify(items));
-      } catch {}
-    }
-  }, [items, ready]);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -73,43 +104,99 @@ export function CartProvider({children}: {children: React.ReactNode}) {
     return () => clearTimeout(timer);
   }, [toast]);
 
-  const add = (item: CartItem) => {
-    setItems((previous) => {
-      const found = previous.find((x) => x.id === item.id);
-      return found
-        ? previous.map((x) =>
-            x.id === item.id ? {...x, quantity: Math.min(10, x.quantity + item.quantity)} : x
-          )
-        : [...previous, item];
-    });
-    showToast(`Added "${item.title}" to your bag!`);
-    setOpen(true);
-  };
-
-  const update = (id: string, quantity: number) => {
-    if (quantity <= 0) {
-      setItems((previous) => previous.filter((x) => x.id !== id));
-      return;
+  const applyItems = useCallback((next: CartItem[], persist = true) => {
+    itemsRef.current = next;
+    setItems(next);
+    if (persist && ownerIdRef.current) {
+      writeUserCart(ownerIdRef.current, next);
     }
-    setItems((previous) =>
-      previous.map((x) => (x.id === id ? {...x, quantity: Math.max(1, Math.min(10, quantity))} : x))
-    );
-  };
+  }, []);
 
-  const clear = () => {
+  const loadForUser = useCallback(
+    (userId: string, pendingItem?: CartItem | null) => {
+      const normalized = userId.trim().toLowerCase();
+      if (!normalized) return {restoredCount: 0, addedPending: false};
+
+      const isSameOwner = ownerIdRef.current === normalized;
+      const baseItems = isSameOwner ? itemsRef.current : readUserCart(normalized);
+      const restoredCount = baseItems.reduce((sum, i) => sum + i.quantity, 0);
+
+      ownerIdRef.current = normalized;
+
+      if (pendingItem) {
+        const next = mergeItem(baseItems, pendingItem);
+        applyItems(next, true);
+        showToast(`Added "${pendingItem.title}" to your bag!`);
+        setOpen(true);
+        return {restoredCount, addedPending: true};
+      }
+
+      if (!isSameOwner) {
+        applyItems(baseItems, false);
+      }
+
+      return {restoredCount, addedPending: false};
+    },
+    [applyItems, showToast]
+  );
+
+  const resetActiveBag = useCallback(() => {
+    ownerIdRef.current = null;
+    itemsRef.current = [];
     setItems([]);
-    try {
-      localStorage.removeItem(KEY);
-    } catch {}
-  };
+    setOpen(false);
+  }, []);
 
-  const remove = (id: string) => {
-    const item = items.find((x) => x.id === id);
-    if (item) {
-      showToast(`Removed "${item.title}" from your bag`);
+  const add = useCallback(
+    (item: CartItem) => {
+      if (!ownerIdRef.current) {
+        return false;
+      }
+      const next = mergeItem(itemsRef.current, item);
+      applyItems(next, true);
+      showToast(`Added "${item.title}" to your bag!`);
+      setOpen(true);
+      return true;
+    },
+    [applyItems, showToast]
+  );
+
+  const update = useCallback(
+    (id: string, quantity: number) => {
+      if (!ownerIdRef.current) return;
+      const next =
+        quantity <= 0
+          ? itemsRef.current.filter((x) => x.id !== id)
+          : itemsRef.current.map((x) =>
+              x.id === id ? {...x, quantity: Math.max(1, Math.min(10, quantity))} : x
+            );
+      applyItems(next, true);
+    },
+    [applyItems]
+  );
+
+  const clear = useCallback(() => {
+    if (ownerIdRef.current) {
+      try {
+        localStorage.removeItem(getUserCartKey(ownerIdRef.current));
+      } catch {}
     }
-    setItems((previous) => previous.filter((x) => x.id !== id));
-  };
+    itemsRef.current = [];
+    setItems([]);
+  }, []);
+
+  const remove = useCallback(
+    (id: string) => {
+      if (!ownerIdRef.current) return;
+      const item = itemsRef.current.find((x) => x.id === id);
+      if (item) {
+        showToast(`Removed "${item.title}" from your bag`);
+      }
+      const next = itemsRef.current.filter((x) => x.id !== id);
+      applyItems(next, true);
+    },
+    [applyItems, showToast]
+  );
 
   const value = useMemo(
     () => ({
@@ -121,11 +208,13 @@ export function CartProvider({children}: {children: React.ReactNode}) {
       remove,
       update,
       clear,
+      loadForUser,
+      resetActiveBag,
       open,
       setOpen,
       showToast
     }),
-    [items, open, showToast]
+    [items, open, add, remove, update, clear, loadForUser, resetActiveBag, showToast]
   );
 
   return (

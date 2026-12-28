@@ -32,10 +32,9 @@ export default function MobileStickyBar({
 
   if (!visible || !variant) return null;
 
-  const handleAdd = (openDrawer = true) => {
-    if (!variant.availableForSale) return;
-
-    const item = {
+  const buildItem = () => {
+    if (!variant.availableForSale) return null;
+    return {
       id: variant.id,
       handle: product.handle,
       title: product.title,
@@ -47,8 +46,23 @@ export default function MobileStickyBar({
       vendor: product.vendor,
       category
     };
+  };
 
-    add(item);
+  const handleAdd = (openDrawer = true) => {
+    const item = buildItem();
+    if (!item) return;
+
+    // Guests cannot add items to the bag without signing in first
+    if (!user) {
+      openAuthModal(item);
+      return;
+    }
+
+    if (!add(item)) {
+      openAuthModal(item);
+      return;
+    }
+
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
 
@@ -58,11 +72,11 @@ export default function MobileStickyBar({
   };
 
   const handleBuyNow = async () => {
-    if (!variant.availableForSale) return;
+    const item = buildItem();
+    if (!item) return;
 
     if (!user) {
-      handleAdd(false);
-      openAuthModal('checkout');
+      openAuthModal(item);
       return;
     }
 

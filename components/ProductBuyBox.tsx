@@ -23,10 +23,9 @@ export default function ProductBuyBox({product, category = 'original'}: ProductB
   const {add, setOpen} = useCart();
   const {user, openAuthModal} = useAuth();
 
-  const handleAddToCart = (openBag = true) => {
-    if (!variant || !variant.availableForSale) return;
-
-    const item = {
+  const buildCartItem = () => {
+    if (!variant || !variant.availableForSale) return null;
+    return {
       id: variant.id,
       handle: product.handle,
       title: product.title,
@@ -38,8 +37,23 @@ export default function ProductBuyBox({product, category = 'original'}: ProductB
       vendor: product.vendor,
       category
     };
+  };
 
-    add(item);
+  const handleAddToCart = (openBag = true) => {
+    const item = buildCartItem();
+    if (!item) return;
+
+    // Guests cannot add items to the bag without signing in first
+    if (!user) {
+      openAuthModal(item);
+      return;
+    }
+
+    if (!add(item)) {
+      openAuthModal(item);
+      return;
+    }
+
     setAddedAnimation(true);
     setTimeout(() => setAddedAnimation(false), 2000);
 
@@ -49,13 +63,13 @@ export default function ProductBuyBox({product, category = 'original'}: ProductB
   };
 
   const handleBuyNow = async () => {
-    if (!variant || !variant.availableForSale) return;
+    const item = buildCartItem();
+    if (!item || !variant) return;
     setBuyingNow(true);
 
-    // If user is not logged in, prompt sign in for checkout
+    // If user is not logged in, do not add to bag yet; prompt sign in with pending item
     if (!user) {
-      handleAddToCart(false);
-      openAuthModal('checkout');
+      openAuthModal(item);
       setBuyingNow(false);
       return;
     }

@@ -5,7 +5,7 @@ import {useAuth} from './AuthProvider';
 import {Close} from './Icons';
 
 export default function AuthModal() {
-  const {user, isAuthModalOpen, closeAuthModal, authModalReason, login, register, recoverPassword} = useAuth();
+  const {user, isAuthModalOpen, closeAuthModal, authModalReason, pendingCartItem, login, register, recoverPassword} = useAuth();
   const [tab, setTab] = useState<'login' | 'register' | 'recover'>('login');
 
   // Form states
@@ -23,14 +23,14 @@ export default function AuthModal() {
   const [error, setError] = useState<string | null>(null);
   const [successNotice, setSuccessNotice] = useState<string | null>(null);
 
-  // Reset errors and fields when modal opens or tab changes
+  // Reset notices when modal opens (not on programmatic tab switches so success messages persist)
   useEffect(() => {
     if (isAuthModalOpen) {
       setError(null);
       setSuccessNotice(null);
       setSubmitting(false);
     }
-  }, [isAuthModalOpen, tab]);
+  }, [isAuthModalOpen]);
 
   // Handle ESC key
   useEffect(() => {
@@ -70,12 +70,18 @@ export default function AuthModal() {
           setError(res.error || 'Invalid email or password.');
         }
       } else if (tab === 'register') {
+        const cleanPhone = phone.replace(/\D/g, '');
+        if (cleanPhone.length !== 10) {
+          setError('Please enter a valid 10-digit mobile number (numbers only).');
+          setSubmitting(false);
+          return;
+        }
         const res = await register({
           firstName: firstName.trim(),
           lastName: lastName.trim(),
           email: email.trim(),
           password,
-          phone: phone.trim() || undefined,
+          phone: cleanPhone,
           address: address1.trim()
             ? {
                 address1: address1.trim(),
@@ -92,13 +98,17 @@ export default function AuthModal() {
             localStorage.setItem(
               'playnex_saved_delivery_address',
               JSON.stringify({
-                phone: phone.trim(),
+                phone: cleanPhone,
                 address1: address1.trim(),
                 city: city.trim(),
                 zip: zip.trim()
               })
             );
           } catch {}
+          setPassword('');
+          setShowPassword(false);
+          setTab('login');
+          setSuccessNotice('Account created successfully! Please sign in with your email and password.');
         } else {
           setError(res.error || 'Could not create account. Please check your details.');
         }
@@ -133,6 +143,8 @@ export default function AuthModal() {
               ? 'Reset Password'
               : authModalReason === 'checkout'
               ? 'Sign in to Checkout'
+              : authModalReason === 'cart'
+              ? 'Sign in to Add to Bag'
               : tab === 'login'
               ? 'Sign In'
               : 'Create Account'}
@@ -142,11 +154,25 @@ export default function AuthModal() {
               ? 'Enter your email address to receive reset instructions.'
               : authModalReason === 'checkout'
               ? 'Sign in or create an account to complete your order.'
+              : authModalReason === 'cart'
+              ? 'Please sign in or create an account to add items to your bag.'
               : tab === 'login'
               ? 'Welcome back to PlayNex.'
               : 'Save your details once to order and track shipments.'}
           </p>
         </div>
+
+        {tab !== 'recover' && pendingCartItem && (
+          <div className="auth-cart-notice" role="status">
+            <span className="auth-lock-icon" aria-hidden="true">🛍️</span>
+            <div>
+              <strong>Sign in required</strong>
+              <p>
+                Sign in to add <span className="auth-item-title">{pendingCartItem.title}</span> to your bag.
+              </p>
+            </div>
+          </div>
+        )}
 
         {tab !== 'recover' && (
           <div className="auth-tabs" role="tablist">
@@ -227,12 +253,15 @@ export default function AuthModal() {
                   <span className="bag-phone-prefix">+91</span>
                   <input
                     type="tel"
+                    inputMode="numeric"
+                    pattern="[0-9]{10}"
+                    title="Please enter a valid 10-digit mobile number (numbers only)"
                     required
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
+                    onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                     placeholder="10-digit mobile number"
                     autoComplete="tel"
-                    maxLength={15}
+                    maxLength={10}
                   />
                 </div>
               </label>

@@ -30,7 +30,7 @@ export default function CartDrawer() {
     if (user) {
       setFirstName(user.firstName || '');
       setLastName(user.lastName || '');
-      setPhone(user.phone || '');
+      setPhone((user.phone || '').replace(/^\+91/, '').replace(/\D/g, '').slice(0, 10));
       if (user.defaultAddress) {
         setAddress1(user.defaultAddress.address1 || '');
         setAddress2(user.defaultAddress.address2 || '');
@@ -44,7 +44,7 @@ export default function CartDrawer() {
           const saved = localStorage.getItem('playnex_saved_delivery_address');
           if (saved) {
             const d = JSON.parse(saved);
-            if (d.phone && !user.phone) setPhone(d.phone);
+            if (d.phone && !user.phone) setPhone(String(d.phone).replace(/^\+91/, '').replace(/\D/g, '').slice(0, 10));
             if (d.address1) setAddress1(d.address1);
             if (d.city) setCity(d.city);
             if (d.province) setProvince(d.province);
@@ -230,11 +230,11 @@ export default function CartDrawer() {
           </div>
         ) : (
           <div className="bag-auth-banner guest">
-            <span>🔒 Authentication required to checkout</span>
+            <span>🔒 Sign in to add items to your bag</span>
             <button
               type="button"
               className="bag-auth-login-link"
-              onClick={() => openAuthModal('checkout')}
+              onClick={() => openAuthModal('cart')}
             >
               Sign In ↗
             </button>
@@ -289,12 +289,15 @@ export default function CartDrawer() {
                     <span className="bag-phone-prefix">+91</span>
                     <input
                       type="tel"
+                      inputMode="numeric"
+                      pattern="[0-9]{10}"
+                      title="Please enter a valid 10-digit mobile number (numbers only)"
                       required
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                       placeholder="10-digit mobile number"
                       autoComplete="tel"
-                      maxLength={15}
+                      maxLength={10}
                     />
                   </div>
                 </label>
@@ -452,12 +455,29 @@ export default function CartDrawer() {
                 </>
               ) : (
                 <div className="bag-empty">
-                  <span>✳</span>
-                  <h3>There’s room for something wonderful</h3>
-                  <p>Your bag is empty. Explore what PlayNex has to offer.</p>
-                  <Link href="/shop" onClick={() => setOpen(false)} className="button button-blue">
-                    Explore the shop ↗
-                  </Link>
+                  <span>{user ? '✳' : '🔒'}</span>
+                  <h3>{user ? 'There’s room for something wonderful' : 'Sign in to use your bag'}</h3>
+                  <p>
+                    {user
+                      ? 'Your bag is empty. Explore what PlayNex has to offer.'
+                      : 'Sign in or create an account to add items to your bag and save them for next time.'}
+                  </p>
+                  {user ? (
+                    <Link href="/shop" onClick={() => setOpen(false)} className="button button-blue">
+                      Explore the shop ↗
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      className="button button-blue"
+                      onClick={() => {
+                        setOpen(false);
+                        openAuthModal('cart');
+                      }}
+                    >
+                      Sign In / Create Account ↗
+                    </button>
+                  )}
                 </div>
               )}
             </>

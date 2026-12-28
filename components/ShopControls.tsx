@@ -4,11 +4,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type {StoreProduct} from '@/lib/shopify';
 import {useCart, price} from './CartProvider';
+import {useAuth} from './AuthProvider';
 
 export function AddToCart({product, category = 'original'}: {product: StoreProduct; category?: 'original' | 'discover'}) {
   const [variant, setVariant] = useState(product.variants.find((v) => v.availableForSale) || product.variants[0]);
   const [quantity, setQuantity] = useState(1);
   const {add} = useCart();
+  const {user, openAuthModal} = useAuth();
 
   const handleAdd = () => {
     if (!variant || !variant.availableForSale) return;
@@ -25,8 +27,15 @@ export function AddToCart({product, category = 'original'}: {product: StoreProdu
       category
     };
 
-    // Item adding is free and unblocked for all shoppers; login is required at checkout
-    add(item);
+    // Require sign-in before adding any item to the bag
+    if (!user) {
+      openAuthModal(item);
+      return;
+    }
+
+    if (!add(item)) {
+      openAuthModal(item);
+    }
   };
 
   return (
@@ -190,6 +199,7 @@ export function StoreProductCard({
   category?: 'original' | 'discover';
 }) {
   const {add} = useCart();
+  const {user, openAuthModal} = useAuth();
   const [justAdded, setJustAdded] = useState(false);
 
   const initialVariant = product.variants?.find((v) => v.availableForSale) || product.variants?.[0];
@@ -213,8 +223,17 @@ export function StoreProductCard({
       category
     };
 
-    // Item adding is free and unblocked for all shoppers; authentication is compulsory at checkout
-    add(item);
+    // Require sign-in before adding any item to the bag
+    if (!user) {
+      openAuthModal(item);
+      return;
+    }
+
+    if (!add(item)) {
+      openAuthModal(item);
+      return;
+    }
+
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1600);
   };

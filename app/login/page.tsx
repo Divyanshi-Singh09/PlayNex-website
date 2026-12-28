@@ -51,7 +51,13 @@ function LoginContent() {
           setError(res.error || 'Invalid email or password.');
         }
       } else if (tab === 'register') {
-        const fullPhone = phone.trim() ? (phone.trim().startsWith('+') ? phone.trim() : `+91${phone.trim().replace(/^0+/, '')}`) : undefined;
+        const cleanPhone = phone.replace(/\D/g, '');
+        if (cleanPhone.length !== 10) {
+          setError('Please enter a valid 10-digit mobile number (numbers only).');
+          setSubmitting(false);
+          return;
+        }
+        const fullPhone = `+91${cleanPhone}`;
         // Save delivery address at the start
         try {
           localStorage.setItem(
@@ -75,7 +81,10 @@ function LoginContent() {
           phone: fullPhone
         });
         if (res.success) {
-          router.push(redirectUrl);
+          setPassword('');
+          setShowPassword(false);
+          setTab('login');
+          setSuccessNotice('Account created successfully! Please sign in with your email and password.');
         } else {
           setError(res.error || 'Could not create account. Please check your details.');
         }
@@ -202,12 +211,15 @@ function LoginContent() {
                   <span className="bag-phone-prefix">+91</span>
                   <input
                     type="tel"
+                    inputMode="numeric"
+                    pattern="[0-9]{10}"
+                    title="Please enter a valid 10-digit mobile number (numbers only)"
                     required
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
+                    onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                     placeholder="10-digit mobile number"
                     autoComplete="tel"
-                    maxLength={15}
+                    maxLength={10}
                   />
                 </div>
               </label>
